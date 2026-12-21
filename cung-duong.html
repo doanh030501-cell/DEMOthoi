@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cung đường & lịch khởi hành 2027 | Trekaholic</title>
+<link rel="icon" type="image/jpeg" href="images/logo.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0b5d3b;--g2:#e6f3ec;--o:#e8590c;--bg:#fbf9f4;--ink:#1c1f1d;--mu:#6b716d;--ln:#e7e3da}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font:14px/1.6 'Be Vietnam Pro',system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:56px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.18em}
+.logo img{width:36px;height:36px;border-radius:50%;display:block;flex:none}.logo i{width:26px;height:26px;border-radius:7px;background:var(--g);display:grid;place-items:center;color:#fff;font-style:normal;font-size:14px;letter-spacing:0}
+nav.m{display:flex;gap:26px;font-size:12.5px}nav.m a:hover,nav.m a.on{color:var(--g);font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:99px;background:var(--g);color:#fff;font-weight:700;padding:9px 18px;font-size:13px}
+.btn.line{background:#fff;color:var(--ink);border:1px solid var(--ln)}.btn:hover{filter:brightness(1.1)}
+.tel{font-size:12.5px;margin-right:12px}
+.hero{color:#fff;padding:64px 0 54px;background:linear-gradient(90deg,rgba(0,0,0,.6),rgba(0,0,0,.1)),url('images/sinchai.jpg.png') center/cover,linear-gradient(160deg,#3d5a2c,#16241b)}
+.hero h1{font-size:38px;font-weight:800;line-height:1.15}.hero p{max-width:480px;margin-top:8px;opacity:.92}
+.bc{font-size:12px;opacity:.85;margin-bottom:8px}
+section.s{padding:42px 0 6px}
+.eb{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--g)}
+h2{font-size:24px;font-weight:800;margin:2px 0 6px}.sub{color:var(--mu);font-size:13px;margin-bottom:18px;max-width:560px}
+/* cung đường */
+.rg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rc{background:#fff;border:1px solid var(--ln);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.rc .im{height:150px;background-size:cover;background-position:center;position:relative}
+.rc .im span{position:absolute;left:12px;bottom:10px;background:var(--o);color:#fff;font-size:10px;font-weight:700;padding:2px 10px;border-radius:99px}
+.rc .bd{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.rc h3{font-size:16px}.rc p{font-size:12.5px;color:#4a504c}
+.st{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:var(--bg);border-radius:10px;padding:8px}
+.st div{font-size:10px;color:var(--mu);line-height:1.3}.st b{display:block;font-size:12.5px;color:var(--ink)}
+.acts{display:flex;gap:8px;margin-top:auto}.acts .btn{flex:1;padding:8px;font-size:12px}
+/* bản đồ */
+.mapbox{display:grid;grid-template-columns:260px 1fr;gap:14px}
+.ml{display:grid;gap:8px;align-content:start}
+.ml button{text-align:left;background:#fff;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.ml button.on{border-color:var(--g);background:var(--g2)}.ml small{display:block;color:var(--mu);font-size:11px}
+.mapbox iframe{width:100%;height:340px;border:0;border-radius:14px}
+/* lịch */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{border:1px solid var(--ln);background:#fff;border-radius:99px;padding:6px 14px;font-size:12px;display:flex;align-items:center;gap:6px}
+.chip i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cl{display:grid;grid-template-columns:1fr 300px;gap:16px;align-items:start}
+.yr{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.mo{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:10px 10px 8px}
+.mo h4{font-size:12px;margin-bottom:4px;display:flex;justify-content:space-between}.mo h4 span{font-weight:500;color:var(--mu);font-size:10px}
+.dg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;font-size:10.5px}
+.dg b{font-size:9px;color:var(--mu);font-weight:600}
+.dg span,.dg button{height:28px;border-radius:7px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.dg button{border:0;background:var(--g2);font-weight:700;color:var(--g);position:relative}
+.dg button:hover{outline:2px solid var(--g)}.dg button.sel{background:var(--g);color:#fff}
+.dg button em{display:flex;gap:2px;margin-top:3px}.dg button em i{width:5px;height:5px;border-radius:50%;outline:1px solid #fff}
+.dg .past{color:#bbb}
+.side{position:sticky;top:76px;background:#fff;border:1px solid var(--ln);border-radius:14px;padding:16px}
+.side h3{font-size:15px;margin-bottom:2px}.dep{border:1px solid var(--ln);border-left-width:4px;border-radius:10px;padding:10px 12px;margin-top:10px}
+.dep b{font-size:13px}.dep small{display:block;color:var(--mu);font-size:11.5px}.dep .btn{margin-top:8px;padding:7px 14px;font-size:12px}
+.low{color:#a43d08;font-weight:700}
+.note{font-size:11px;color:var(--mu);margin-top:10px}
+footer{background:#0b0b0a;color:#b9c2bc;padding:30px 0 18px;font-size:12px;margin-top:50px}
+.fc{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:28px}
+footer h4{color:#fff;font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+footer a{display:block;margin-bottom:6px;color:#e5ebe7}
+.bot{border-top:1px solid #26302a;margin-top:22px;padding-top:12px;font-size:10.5px;color:#7d8780}
+@media(max-width:900px){nav.m,.tel{display:none}.rg,.mapbox,.cl{grid-template-columns:1fr}.yr{grid-template-columns:1fr 1fr}.side{position:static}.fc{grid-template-columns:1fr 1fr}.hero h1{font-size:30px}}
+@media(max-width:560px){.yr{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap hd">
+ <a class="logo" href="index.html"><img src="images/logo.jpg" alt="" width="36" height="36" onerror="this.onerror=null;this.src='images/logo.jpg'">TREKAHOLIC</a>
+ <nav class="m"><a href="index.html">Trang chủ</a><a href="tour.html">Tour</a><a href="cung-duong.html" class="on">Cung đường</a><a href="ve-trekaholic.html">Về Trekaholic</a></nav>
+ <div><a class="tel" href="tel:0912345678">0912 345 678</a><a class="btn" href="tour.html#dat-tour">Đặt tour</a></div>
+</div></header>
+
+<div class="hero"><div class="wrap">
+ <div class="bc">Trang chủ › Cung đường</div>
+ <h1>Mỗi cung đường một tính cách</h1>
+ <p>Trekaholic khảo sát thực địa từng tháng để chọn những đường mòn đẹp, vừa sức và ít người qua lại.</p>
+</div></div>
+
+<section class="s"><div class="wrap">
+ <div class="eb">Cung đường</div><h2>Ba cung đường đang mở</h2>
+ <p class="sub">Bấm “Xem trên bản đồ” để định vị cung đường, hoặc “Xem lịch” để lọc các ngày khởi hành.</p>
+ <div class="rg" id="routes"></div>
+</div></section>
+
+<section class="s"><div class="wrap">
+ <div class="eb">Bản đồ</div><h2>Các cung đường trên bản đồ</h2>
+ <div class="mapbox"><div class="ml" id="ml"></div><iframe id="map" loading="lazy" title="Bản đồ cung đường"></iframe></div>
+</div></section>
+
+<section class="s" id="lich"><div class="wrap">
+ <div class="eb">Lịch khởi hành</div><h2>Lịch khởi hành cả năm 2027</h2>
+ <p class="sub">Ô màu xanh là ngày có tour khởi hành. Bấm vào ngày để xem tour và số chỗ còn lại.</p>
+ <div class="chips" id="chips"></div>
+ <div class="cl"><div class="yr" id="yr"></div><aside class="side" id="side"></aside></div>
+</div></section>
+
+<footer><div class="wrap">
+ <div class="fc">
+  <div><a class="logo" href="index.html" style="color:#fff"><img src="images/logo.jpg" alt="" width="36" height="36" onerror="this.onerror=null;this.src='images/logo.jpg'">TREKAHOLIC</a><p style="color:#f4a261;margin-top:8px">Đơn vị tổ chức trekking nhóm nhỏ tại Tây Bắc từ 2019.</p></div>
+  <div><h4>Tour nổi bật</h4><a href="tour.html">Fansipan 3N2Đ · Cung Sín Chải</a><a href="#lich">Tà Năng – Phan Dũng 2N1Đ</a><a href="#lich">Lảo Thẩn 2N1Đ</a></div>
+  <div><h4>Hỗ trợ</h4><a href="#">Chính sách huỷ tour</a><a href="#">Bảo hiểm hành trình</a><a href="#">Chuẩn bị thể lực</a></div>
+  <div><h4>Liên hệ</h4><a>018 Mường Hoa, Sa Pa, Lào Cai</a><a href="tel:0912345678">0912 345 678</a><a href="mailto:hello@trekaholic.vn">hello@trekaholic.vn</a></div>
+ </div>
+ <div class="bot">© 2026 Trekaholic. Website phục vụ đồ án Phát triển ứng dụng thương mại điện tử.</div>
+</div></footer>
+
+<script>
+/* ===== DỮ LIỆU (sửa ở đây). Số liệu cung Tà Năng và Lảo Thẩn là minh hoạ, hãy kiểm tra lại ===== */
+const YEAR=2027, fmt=n=>n.toLocaleString('vi-VN')+' đ';
+const TOURS=[
+ {id:'fs',name:'Fansipan 3N2Đ · Sín Chải',route:'Sín Chải',color:'#0b5d3b',price:4290000,url:'tour.html',start:[1,9],step:14,days:'3 ngày 2 đêm',
+  img:'images/sinchai.jpg.png',bg:'#3d5a2c,#16241b',tag:'Bán chạy',loc:'Sa Pa, Lào Cai',km:'38 km',alt:'3.143 m',lvl:'3/5',
+  desc:'Đường mòn lâu đời nhất lên Fansipan, qua ruộng bậc thang, rừng trúc già và ngủ đêm trong lán gỗ.',lat:22.35,lng:103.80,z:11},
+ {id:'tn',name:'Tà Năng – Phan Dũng 2N1Đ',route:'Tà Năng – Phan Dũng',color:'#e8590c',price:2490000,url:'tour.html',start:[1,30],step:28,days:'2 ngày 1 đêm',
+  img:'images/ta-nang-phan-dung.jpg.png',bg:'#b7791f,#3b3a1c',tag:'Đồi cỏ',loc:'Lâm Đồng – Bình Thuận',km:'55 km',alt:'1.400 m',lvl:'4/5',
+  desc:'Cung đường băng qua đồi cỏ và rừng khộp, được nhiều người xem là tuyến trekking đẹp nhất phía Nam.',lat:11.73,lng:108.06,z:10},
+ {id:'lt',name:'Lảo Thẩn 2N1Đ',route:'Lảo Thẩn',color:'#2b6cb0',price:1890000,url:'tour.html',start:[1,16],step:28,days:'2 ngày 1 đêm',
+  img:'images/lao-than.jpg.png',bg:'#2c5282,#1a202c',tag:'Săn mây',loc:'Y Tý, Lào Cai',km:'18 km',alt:'2.860 m',lvl:'2/5',
+  desc:'Cung ngắn, dễ đi, nổi tiếng với biển mây và những bản làng của người Hà Nhì.',lat:22.64,lng:103.62,z:11}];
+const SEAT_FIX={'2027-01-09':4,'2027-01-23':8,'2027-02-06':10}; // khớp với trang tour.html
+/* ===== TẠO NGÀY KHỞI HÀNH ===== */
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const DEP={}; // 'YYYY-MM-DD' -> [{t,left}]
+TOURS.forEach(t=>{const d=new Date(YEAR,t.start[0]-1,t.start[1]);
+ while(d.getFullYear()===YEAR){const k=iso(d);const left=t.id==='fs'&&SEAT_FIX[k]!==undefined?SEAT_FIX[k]:3+((d.getDate()*7+d.getMonth()*5)%9);
+  (DEP[k]=DEP[k]||[]).push({t,left});d.setDate(d.getDate()+t.step)}});
+let filter='all', sel=null;
+/* ===== CUNG ĐƯỜNG ===== */
+document.getElementById('routes').innerHTML=TOURS.map(t=>`<article class="rc"><div class="im" style="background-image:url('${t.img}'),linear-gradient(135deg,${t.bg})"><span>${t.tag}</span></div>
+ <div class="bd"><h3>${t.route}</h3><div style="font-size:11.5px;color:var(--mu)">${t.loc} · ${t.days}</div><p>${t.desc}</p>
+ <div class="st"><div>Quãng đường<b>${t.km}</b></div><div>Cao nhất<b>${t.alt}</b></div><div>Độ khó<b>${t.lvl}</b></div><div>Giá từ<b>${(t.price/1e6).toFixed(2)}tr</b></div></div>
+ <div class="acts"><button class="btn line" onclick="goMap('${t.id}')">Xem trên bản đồ</button><button class="btn" onclick="goCal('${t.id}')">Xem lịch</button></div></div></article>`).join('');
+/* ===== BẢN ĐỒ ===== */
+const map=document.getElementById('map');
+function goMap(id){const t=TOURS.find(x=>x.id===id);map.src=`https://www.google.com/maps?q=${t.lat},${t.lng}&z=${t.z}&t=p&output=embed`;
+ document.querySelectorAll('#ml button').forEach(b=>b.classList.toggle('on',b.dataset.id===id));
+ if(event&&event.target.closest('.acts'))document.querySelector('.mapbox').scrollIntoView({behavior:'smooth',block:'center'})}
+document.getElementById('ml').innerHTML=TOURS.map(t=>`<button data-id="${t.id}" onclick="goMap('${t.id}')"><b>${t.route}</b><small>${t.loc} · ${t.km}</small></button>`).join('');
+/* ===== LỊCH ===== */
+function goCal(id){setFilter(id);document.getElementById('lich').scrollIntoView({behavior:'smooth'})}
+function setFilter(f){filter=f;sel=null;drawChips();drawYear();drawSide()}
+function drawChips(){document.getElementById('chips').innerHTML=[{id:'all',name:'Tất cả tour',color:'#999'},...TOURS].map(t=>`<button class="chip ${filter===t.id?'on':''}" onclick="setFilter('${t.id}')"><i style="background:${t.color}"></i>${t.name}</button>`).join('')}
+const visible=k=>(DEP[k]||[]).filter(x=>filter==='all'||x.t.id===filter);
+function drawYear(){const now=iso(new Date());let h='';
+ for(let m=0;m<12;m++){const first=(new Date(YEAR,m,1).getDay()+6)%7,n=new Date(YEAR,m+1,0).getDate();let cnt=0,cells='';
+  for(let i=0;i<first;i++)cells+='<span></span>';
+  for(let d=1;d<=n;d++){const k=YEAR+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0'),v=visible(k);
+   if(v.length){cnt++;cells+=`<button class="${sel===k?'sel':''}" onclick="pick('${k}')">${d}<em>${v.map(x=>`<i style="background:${x.t.color}"></i>`).join('')}</em></button>`}
+   else cells+=`<span class="${k<now?'past':''}">${d}</span>`}
+  h+=`<div class="mo"><h4>Tháng ${m+1}<span>${cnt} chuyến</span></h4><div class="dg">${['T2','T3','T4','T5','T6','T7','CN'].map(x=>`<b>${x}</b>`).join('')}${cells}</div></div>`}
+ document.getElementById('yr').innerHTML=h}
+function pick(k){sel=k;drawYear();drawSide()}
+const wd=['Chủ nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
+function depCard(k,x){const d=new Date(k+'T00:00:00'),dd=String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear();
+ return `<div class="dep" style="border-left-color:${x.t.color}"><b>${x.t.name}</b><small>${wd[d.getDay()]}, ${dd} · ${x.t.days}</small><small>${fmt(x.t.price)}/khách · <span class="${x.left<=4?'low':''}">còn ${x.left} chỗ</span></small>
+ <a class="btn" href="${x.t.url}?date=${k}#dat-tour">Đặt chỗ</a></div>`}
+function drawSide(){const s=document.getElementById('side');
+ if(sel){s.innerHTML=`<h3>Ngày đã chọn</h3>${visible(sel).map(x=>depCard(sel,x)).join('')}<button class="btn line" style="margin-top:12px;width:100%" onclick="sel=null;drawYear();drawSide()">Bỏ chọn</button>`;return}
+ const now=iso(new Date()),up=Object.keys(DEP).sort().filter(k=>k>=now&&visible(k).length).slice(0,4),list=up.length?up:Object.keys(DEP).sort().filter(k=>visible(k).length).slice(0,4);
+ s.innerHTML=`<h3>Khởi hành sắp tới</h3>${list.map(k=>visible(k).map(x=>depCard(k,x)).join('')).join('')}<p class="note">Mỗi đoàn tối đa 12 khách. Huỷ miễn phí trước 48 giờ.</p>`}
+drawChips();drawYear();drawSide();goMap('fs');
+</script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Về Trekaholic | Đội ngũ trekking nhóm nhỏ</title>
+<link rel="icon" type="image/jpeg" href="images/logo.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0b5d3b;--g2:#e6f3ec;--o:#e8590c;--bg:#fbf9f4;--ink:#1c1f1d;--mu:#6b716d;--ln:#e7e3da}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font:14px/1.6 'Be Vietnam Pro',system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:56px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.18em}
+.logo img{width:36px;height:36px;border-radius:50%;display:block;flex:none}.logo i{width:26px;height:26px;border-radius:7px;background:var(--g);display:grid;place-items:center;color:#fff;font-style:normal;font-size:14px;letter-spacing:0}
+nav.m{display:flex;gap:26px;font-size:12.5px;font-weight:500}nav.m a{padding:8px 2px;transition:color .2s,background-color .2s}nav.m a:hover,nav.m a.on{color:var(--g);font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:2px solid #fff;border-radius:99px;background:var(--g);color:#fff;font-weight:700;padding:10px 20px;font-size:13px;box-shadow:0 5px 14px rgba(11,93,59,.24);transition:transform .2s,background-color .2s,box-shadow .2s}
+.btn:hover{background:#084a30;box-shadow:0 8px 20px rgba(11,93,59,.32);transform:translateY(-2px)}.btn:focus-visible{outline:3px solid var(--o);outline-offset:3px}.tel{font-size:12.5px;margin-right:12px}
+.hero{color:#fff;padding:70px 0 58px;background:linear-gradient(90deg,rgba(0,0,0,.62),rgba(0,0,0,.16)),url('images/leo-nui.png') center/cover no-repeat;background-color:#183d2e}
+.hero h1{font-size:clamp(32px,3.3vw,40px);font-weight:800;line-height:1.15;max-width:980px;text-wrap:balance}.hero p{max-width:820px;margin-top:14px;opacity:.93}
+.bc{font-size:12px;opacity:.85;margin-bottom:8px}
+.eb{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--g)}
+h2{font-size:24px;font-weight:800;margin:2px 0 6px}.sub{color:var(--mu);font-size:13px;max-width:820px;text-wrap:pretty}
+section.s{padding:48px 0 4px}
+/* số liệu */
+.nums{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border:1px solid var(--ln);border-radius:16px;margin-top:-30px;position:relative}
+.nums div{padding:18px 20px;border-right:1px solid var(--ln)}.nums div:last-child{border:0}
+.nums b{font-size:26px;font-weight:800;color:var(--g);display:block;line-height:1.2}.nums span{font-size:12px;color:var(--mu)}
+/* câu chuyện */
+.story{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+.story p{color:#444;margin-top:10px}
+.story .im{height:340px;border-radius:18px;background:url(images/story.jpg.png) center 70%/cover,linear-gradient(135deg,#5d8a4a,#1d3a1a);box-shadow:0 14px 34px rgba(0,0,0,.14)}
+/* đội ngũ: ảnh tròn, 3 người trên 3 người dưới */
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:48px 32px;margin-top:30px;align-items:start}
+.mem{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 8px}
+.ph{width:190px;height:190px;border-radius:50%;position:relative;overflow:hidden;background:#f5a623;border:5px solid #fff;box-shadow:0 10px 26px rgba(0,0,0,.14);transition:transform .35s}
+.mem:hover .ph{transform:scale(1.05) rotate(-2deg)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .ini{position:absolute;inset:0;display:none;place-items:center;font-size:58px;font-weight:800;color:#17302a}
+.ph.noimg .ini{display:grid}.ph.noimg img{display:none}
+.mem{height:100%}
+.mem .bd{margin-top:18px;width:100%;max-width:330px;display:flex;flex-direction:column;align-items:center}
+.mem h3{font-size:17px;font-weight:800;line-height:1.3;min-height:1.3em}
+.role{color:var(--g);font-size:12.5px;font-weight:600;line-height:1.4;margin:6px 0 10px;min-height:2.8em;display:flex;align-items:center;justify-content:center;text-wrap:balance}
+.mem p{font-size:12.5px;line-height:1.65;color:#4a504c;text-wrap:balance}
+.mem.lead .role:before{content:"★ ";color:var(--o);margin-right:4px}
+/* giá trị */
+.vals{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.val{border-top:3px solid var(--g);padding-top:12px}.val b{display:block;font-size:15px;margin-bottom:4px}.val span{font-size:12.5px;color:#4a504c}
+.cta{background:#17201a;color:#fff;border-radius:18px;padding:28px 32px;display:flex;justify-content:space-between;align-items:center;gap:16px;margin:50px 0}
+.cta .btn{background:var(--o);white-space:nowrap;box-shadow:0 5px 14px rgba(232,89,12,.24)}.cta .btn:hover{background:#c74708}
+footer{background:#0b0b0a;color:#b9c2bc;padding:30px 0 18px;font-size:12px}
+.fc{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:28px}
+footer h4{color:#fff;font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+footer a{display:block;margin-bottom:6px;color:#e5ebe7}
+.bot{border-top:1px solid #26302a;margin-top:22px;padding-top:12px;font-size:10.5px;color:#7d8780}
+@media(max-width:900px){nav.m,.tel{display:none}.team{grid-template-columns:1fr 1fr}.vals{grid-template-columns:1fr 1fr}.story,.cta{grid-template-columns:1fr;flex-direction:column;align-items:flex-start}.nums{grid-template-columns:1fr 1fr}.nums div{border-bottom:1px solid var(--ln)}.fc{grid-template-columns:1fr 1fr}.hero h1{font-size:30px}}
+@media(max-width:560px){.team,.vals{grid-template-columns:1fr}.ph{width:170px;height:170px}}
+</style>
+</head>
+<body>
+<header><div class="wrap hd">
+ <a class="logo" href="index.html"><img src="images/logo.jpg" alt="" width="36" height="36" onerror="this.onerror=null;this.src='images/logo.jpg'">TREKAHOLIC</a>
+ <nav class="m"><a href="index.html">Trang chủ</a><a href="tour.html">Tour</a><a href="cung-duong.html">Cung đường</a><a href="ve-trekaholic.html" class="on">Về Trekaholic</a></nav>
+ <div><a class="tel" href="tel:0912345678">0912 345 678</a><a class="btn" href="tour.html#dat-tour">Đặt tour</a></div>
+</div></header>
+ 
+<div class="hero"><div class="wrap">
+ <div class="bc">Trang chủ › Về Trekaholic</div>
+ <h1>6 người, 1 mục tiêu: mỗi chuyến đi đều an toàn và đáng nhớ</h1>
+ <p>Chúng mình là đội ngũ tổ chức trekking nhóm nhỏ tại Tây Bắc, mỗi người phụ trách một mắt xích để bạn chỉ việc đi.</p>
+</div></div>
+ 
+<div class="wrap"><div class="nums">
+ <div><b>2019</b><span>Năm thành lập</span></div><div><b>1.420</b><span>Khách đã đồng hành</span></div>
+ <div><b>4.9/5</b><span>128 đánh giá xác thực</span></div><div><b>1:6</b><span>Hướng dẫn viên trên số khách</span></div>
+</div></div>
+ 
+<section class="s"><div class="wrap story">
+ <div><div class="eb">Câu chuyện</div><h2>Đi chậm, đi kỹ, đi có trách nhiệm</h2>
+  <p>Trekaholic bắt đầu từ những chuyến đi rừng của nhóm bạn yêu xê dịch. Chúng mình nhận ra rằng một chuyến trekking tốt không chỉ cần cảnh đẹp mà còn cần lịch trình rõ ràng, trang bị chuẩn và người dẫn đường hiểu núi.</p>
+  <p>Vì vậy mỗi cung đường đều được khảo sát thực địa, mỗi đoàn tối đa 12 khách, có bộ đàm, bình oxy mini và sơ cứu. Chúng mình ưu tiên porter bản địa, homestay địa phương và không dùng rác nhựa dùng một lần.</p></div>
+ <div class="im" role="img" aria-label="Đoàn trekking trên sống núi"></div>
+</div></section>
+ 
+<section class="s"><div class="wrap">
+ <div class="eb">Đội ngũ</div><h2>Gặp 6 thành viên của Trekaholic</h2>
+ <p class="sub">Mỗi người giữ một phần việc, từ khảo sát cung đường đến trang bị và trải nghiệm đặt tour của bạn.</p>
+ <div class="team" id="team"></div>
+</div></section>
+ 
+<section class="s"><div class="wrap">
+ <div class="eb">Cam kết</div><h2>Chúng mình làm việc theo 3 nguyên tắc</h2>
+ <div class="vals">
+  <div class="val"><b>Minh bạch</b><span>Thông số cung đường, giá và những gì không bao gồm đều ghi rõ trước khi bạn đặt.</span></div>
+  <div class="val"><b>An toàn trước tiên</b><span>Nhóm nhỏ, thiết bị được kiểm định trước mỗi chuyến, hướng dẫn viên có chứng chỉ sơ cứu.</span></div>
+  <div class="val"><b>Tôn trọng thiên nhiên</b><span>Không để lại rác, ủng hộ cộng đồng địa phương và lan tỏa trekking văn minh.</span></div>
+ </div>
+ <div class="cta"><div><h2 style="color:#fff;margin:0">Sẵn sàng cho chuyến đi đầu tiên?</h2><div style="opacity:.8;font-size:13px">Xem lịch khởi hành cả năm và chọn ngày phù hợp với bạn.</div></div><a class="btn" href="cung-duong.html#lich">Xem lịch khởi hành</a></div>
+</div></section>
+ 
+<footer><div class="wrap">
+ <div class="fc">
+  <div><a class="logo" href="index.html" style="color:#fff"><img src="images/logo.jpg" alt="" width="36" height="36" onerror="this.onerror=null;this.src='images/logo.jpg'">TREKAHOLIC</a><p style="color:#f4a261;margin-top:8px">Đơn vị tổ chức trekking nhóm nhỏ tại Tây Bắc từ 2019.</p></div>
+  <div><h4>Tour nổi bật</h4><a href="tour.html">Fansipan 3N2Đ · Cung Sín Chải</a><a href="cung-duong.html#lich">Tà Năng – Phan Dũng 2N1Đ</a><a href="cung-duong.html#lich">Lảo Thẩn 2N1Đ</a></div>
+  <div><h4>Hỗ trợ</h4><a href="#">Chính sách huỷ tour</a><a href="#">Bảo hiểm hành trình</a><a href="#">Chuẩn bị thể lực</a></div>
+  <div><h4>Liên hệ</h4><a>018 Mường Hoa, Sa Pa, Lào Cai</a><a href="tel:0912345678">0912 345 678</a><a href="mailto:hello@trekaholic.vn">hello@trekaholic.vn</a></div>
+ </div>
+ <div class="bot">© 2026 Trekaholic. Website phục vụ đồ án Phát triển ứng dụng thương mại điện tử.</div>
+</div></footer>
+ 
+<script>
+/* Thêm/sửa thành viên ở đây. photo = tên file ảnh trong thư mục images */
+const TEAM=[
+ {n:'Nguyễn Thành Huy',r:'Trưởng nhóm & điều phối vận hành Tour',p:'images/story.jpg.png',lead:1,
+  d:'Người trực tiếp khảo sát thực địa và thiết kế từng cung đường, đảm bảo mọi lịch trình khởi hành đều đạt tiêu chuẩn cao nhất về an toàn và hậu cần.'},
+ {n:'Nguyễn Long Huy',r:'Quản lý kỹ thuật & hệ thống nền tảng',p:'images/story.jpg.png',
+  d:'Kiến tạo và tối ưu trải nghiệm đặt tour trực tuyến, giúp hành khách dễ dàng tra cứu thông số cung đường và quản lý lịch trình một cách mượt mà, chính xác.'},
+ {n:'Đào Ngọc Hoàng Yến',r:'Trưởng bộ phận trải nghiệm & tư vấn khách hàng',p:'images/yen.jpg',
+  d:'Luôn đồng hành giải đáp mọi thắc mắc trước chuyến đi, hỗ trợ đánh giá thể lực và tư vấn cung đường phù hợp nhất với từng cá nhân.'},
+ {n:'Võ Phạm Ngọc Hà',r:'Quản lý kho thiết bị & hậu cần dã ngoại',p:'images/ha.jpg',
+  d:'Chịu trách nhiệm kiểm định, bảo dưỡng và chuẩn bị trọn vẹn từng món trang bị chuyên dụng (lều, túi ngủ, gậy, đèn pin…) để mọi chuyến đi luôn sẵn sàng trước giờ xuất phát.'},
+ {n:'Phan Ngọc Tường Vy',r:'Phụ trách nội dung & chuẩn hóa thông tin hành trình',p:['images/vy.jpg'],
+  d:'Xây dựng hệ thống thông tin tour minh bạch, thiết kế bộ Checklist hành trang theo mùa và chia sẻ những kinh nghiệm đi rừng thực tế đến cộng đồng.'},
+ {n:'Đoàn Doanh Doanh',r:'Quản lý đối tác & truyền thông thương hiệu',p:['images/doanh.jpg'],
+  d:'Kết nối mạng lưới porter bản địa, hệ thống điểm tập kết và lan tỏa tinh thần trekking văn minh, tôn trọng thiên nhiên đến gần hơn với cộng đồng yêu xê dịch.'}];
+const ini=n=>n.trim().split(/\s+/).slice(-1)[0][0];
+const list=p=>[].concat(p);
+function nextImg(img){const a=JSON.parse(img.dataset.alt),i=+img.dataset.i+1;
+ if(i<a.length){img.dataset.i=i;img.src=encodeURI(a[i])}else img.parentNode.classList.add('noimg')}
+document.getElementById('team').innerHTML=TEAM.map(m=>{const a=list(m.p);return `<article class="mem ${m.lead?'lead':''}">
+ <div class="ph"><img src="${encodeURI(a[0])}" data-alt='${JSON.stringify(a)}' data-i="0" alt="${m.n}" loading="lazy" onerror="nextImg(this)"><div class="ini" aria-hidden="true">${ini(m.n)}</div></div>
+ <div class="bd"><h3>${m.n}</h3><div class="role">${m.r}</div><p>${m.d}</p></div></article>`}).join('');
+</script>
+</body>
+</html>

@@ -1,0 +1,314 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fansipan 3 Ngày 2 Đêm – Cung Sín Chải | Trekaholic</title>
+<link rel="icon" type="image/jpeg" href="images/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0b5d3b;--g2:#e6f3ec;--o:#e8590c;--bg:#fbf9f4;--ink:#1c1f1d;--mu:#6b716d;--ln:#e7e3da;--card:#fff}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{font:14px/1.6 'Be Vietnam Pro',system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.img{background-size:cover;background-position:center;background-color:#2f5d48}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+/* header */
+header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--ln)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:56px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.18em}
+.logo img{width:36px;height:36px;border-radius:50%;display:block;flex:none}.logo i{width:26px;height:26px;border-radius:7px;background:var(--g);display:grid;place-items:center;color:#fff;font-style:normal;font-size:14px;letter-spacing:0}
+nav.m{display:flex;gap:26px;font-size:12.5px}nav.m a:hover,nav.m a.on{color:var(--g);font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:99px;background:var(--g);color:#fff;font-weight:700;padding:9px 18px;font-size:13px}
+.btn.line{background:#fff;color:var(--ink);border:1px solid var(--ln);font-weight:600}
+.hd .tel{font-size:12.5px;margin-right:12px}
+/* hero */
+.hero{min-height:420px;display:flex;align-items:flex-end;color:#fff;background-image:linear-gradient(90deg,rgba(0,0,0,.38),rgba(0,0,0,.08)),url('images/la-co-dinh.png');background-size:cover;background-position:center 48%;background-repeat:no-repeat;background-color:#172b3b}
+.hero .wrap{padding-bottom:36px;background:none}
+.hero:before{content:"";position:absolute}
+.bc{font-size:12px;opacity:.9;margin-bottom:10px}
+.tags{display:flex;gap:8px;margin-bottom:10px}
+.tag{font-size:10px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--o);text-transform:uppercase}.tag.d{background:rgba(255,255,255,.2)}
+h1{font-size:40px;line-height:1.15;font-weight:800}
+.hero p{margin:6px 0 14px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:12px}
+/* tabs */
+.tabs{position:sticky;top:56px;z-index:20;background:#fff;border-bottom:1px solid var(--ln)}
+.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+.tabs a{white-space:nowrap;padding:7px 16px;border-radius:99px;font-size:12.5px;color:var(--mu)}
+.tabs a.on{background:var(--g);color:#fff;font-weight:700}
+/* layout */
+.cols{display:grid;grid-template-columns:1fr 330px;gap:24px;padding-top:26px;align-items:start}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:18px}
+section{margin-bottom:34px}
+.eb{font-size:11px;font-weight:700;color:var(--g);letter-spacing:.14em;text-transform:uppercase}
+h2{font-size:22px;font-weight:800;margin:2px 0 14px}
+h3{font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.stat{background:#fff;border:1px solid var(--ln);border-radius:12px;padding:12px}
+.stat small{display:block;font-size:10px;color:var(--mu);text-transform:uppercase;letter-spacing:.08em;margin-top:8px}
+.stat b{font-size:15px}.ic{width:24px;height:24px;border-radius:7px;background:var(--g2);display:grid;place-items:center;color:var(--g);font-size:12px}
+.chk{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.chk div{background:var(--bg);border-radius:8px;padding:8px 10px;font-size:12px}.chk div:before{content:"✓ ";color:var(--g);font-weight:800}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.gal div{height:92px;border-radius:10px}
+/* chart */
+.chart{position:relative}
+.chart svg{width:100%;height:auto;display:block}
+.chart .leg{font-size:11px;color:var(--mu);display:flex;gap:14px;justify-content:flex-end}
+.tip{position:absolute;background:var(--ink);color:#fff;font-size:11px;font-weight:600;padding:3px 8px;border-radius:6px;pointer-events:none;white-space:nowrap;transform:translate(-50%,-130%)}
+.dtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.dtab{text-align:left;border:1px solid var(--ln);background:#fff;border-radius:10px;padding:8px 12px;font-size:12px}
+.dtab small{display:flex;justify-content:space-between;color:var(--mu);font-size:10px;text-transform:uppercase}
+.dtab.on{border-color:var(--g);background:var(--g2)}
+/* days */
+.days{display:grid;grid-template-columns:1fr 280px;gap:16px;margin-top:16px;align-items:start}
+.day{border:1px solid var(--ln);border-radius:14px;background:#fff;margin-bottom:12px;overflow:hidden}
+.day.on{border-color:#7fbf9f;box-shadow:0 0 0 1px #7fbf9f}
+.day>button{all:unset;box-sizing:border-box;display:flex;gap:12px;align-items:flex-start;width:100%;padding:14px;cursor:pointer}
+.day .n{width:30px;height:30px;border-radius:8px;background:var(--bg);display:grid;place-items:center;font-weight:800;font-size:11px;flex:none}
+.day.on .n{background:var(--g);color:#fff}
+.day .sm{font-size:11px;color:var(--mu);display:flex;gap:12px;flex-wrap:wrap;margin-top:4px}
+.day .chev{margin-left:auto;transition:.2s}.day.on .chev{transform:rotate(180deg)}
+.body{display:none;padding:0 14px 14px}.day.on .body{display:block}
+.body .img{height:130px;border-radius:10px;margin-bottom:10px}
+.pill{display:inline-block;background:#fdeee3;color:#a43d08;font-size:11px;padding:2px 9px;border-radius:99px;margin:8px 6px 0 0}
+.stops{background:var(--bg);border-radius:10px;padding:10px;margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}
+.stops button{all:unset;cursor:pointer;display:flex;justify-content:space-between;padding:5px 6px;border-radius:6px;font-size:11.5px}
+.stops button.on{background:#fff;font-weight:700}.stops span{color:var(--mu)}
+.mapc{position:sticky;top:130px;padding:12px}
+.mapc iframe{width:100%;height:210px;border:0;border-radius:10px;margin:8px 0}
+.stoplist button{all:unset;cursor:pointer;display:flex;justify-content:space-between;width:100%;box-sizing:border-box;padding:5px 6px;font-size:11.5px;border-radius:6px}
+.stoplist button.on{background:var(--g2);font-weight:700}
+/* form */
+.lead{display:grid;grid-template-columns:.9fr 1.1fr;padding:0;overflow:hidden}
+.lead .img{background-image:url('images/lich-trinh.png'),url('images/lich-trinh.png'),linear-gradient(160deg,#4d6b4e,#1f2a1f);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:20px;min-height:380px}
+.lead form{padding:22px;display:grid;gap:10px}
+label{font-size:12px;font-weight:600;display:grid;gap:4px}
+input,select,textarea{font:inherit;border:1px solid var(--ln);border-radius:8px;padding:9px 10px;width:100%;background:#fff}
+textarea{min-height:64px;resize:vertical}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ok{display:none;background:var(--g2);border:1px solid #7fbf9f;border-radius:8px;padding:10px;font-size:12.5px}
+/* include */
+.inc{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.inc ul{list-style:none;padding:0;display:grid;gap:7px;font-size:12.5px}
+.inc li:before{content:"✓ ";color:var(--g);font-weight:800}.inc .no li:before{content:"– ";color:var(--mu)}
+.inc .yes{background:var(--g2);border-color:#a9d6bd}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chips span{border:1px solid var(--ln);background:var(--bg);border-radius:99px;font-size:11.5px;padding:4px 12px}
+/* guide + reviews */
+.guide-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.guide{display:flex;align-items:flex-start;gap:14px;min-width:0}.guide .img{width:82px;height:82px;border-radius:10px;flex:0 0 82px;overflow:hidden;background:linear-gradient(#6b8f71,#2f5d48)}.guide .img img{display:block;width:100%;height:100%;object-fit:cover}
+.rv{display:grid;grid-template-columns:200px 1fr 1fr;gap:12px}
+.score{font-size:42px;font-weight:800}.bar{display:flex;align-items:center;gap:6px;font-size:11px}.bar i{flex:1;height:5px;background:var(--ln);border-radius:9px;overflow:hidden}.bar i b{display:block;height:100%;background:var(--o)}
+.rc{font-size:12px}.rc .st{color:var(--o);float:right}
+/* booking */
+.book{position:sticky;top:130px}
+.price{font-size:26px;font-weight:800}.old{text-decoration:line-through;color:var(--mu);font-size:12px}
+.save{background:#fdeee3;color:#a43d08;font-size:10.5px;padding:2px 8px;border-radius:6px;font-weight:700}
+.warn{background:#fdeee3;color:#a43d08;font-size:11px;padding:8px 10px;border-radius:8px;margin:10px 0}
+.qty{display:flex;align-items:center;border:1px solid var(--ln);border-radius:8px;overflow:hidden}
+.qty button{border:0;background:var(--bg);width:36px;height:34px;font-size:16px}.qty b{flex:1;text-align:center}
+.prog{height:4px;background:var(--ln);border-radius:9px;margin:6px 0 10px}.prog i{display:block;height:100%;background:var(--g);border-radius:9px}
+.row{display:flex;justify-content:space-between;font-size:12px;color:var(--mu)}
+.tot{display:flex;justify-content:space-between;font-weight:800;margin:6px 0 12px}.tot b{color:#a43d08;font-size:16px}
+.book .btn{width:100%;padding:11px;margin-bottom:8px}
+.trust{font-size:11px;color:var(--mu);border-top:1px solid var(--ln);margin-top:10px;padding-top:10px;display:grid;gap:4px}
+.cta{background:#17201a;color:#fff;border-radius:14px;padding:22px 26px;display:flex;justify-content:space-between;align-items:center;margin-bottom:40px}
+.cta .btn{background:var(--o)}
+footer{background:#17201a;color:#b9c2bc;padding:26px 0;font-size:12px;text-align:center}
+@media(max-width:900px){.cols,.days,.lead,.rv,.guide-list{grid-template-columns:1fr}.book,.mapc{position:static}nav.m,.hd .tel{display:none}.stats{grid-template-columns:1fr 1fr}.gal{grid-template-columns:1fr 1fr}h1{font-size:30px}.inc,.stops{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap hd">
+ <a class="logo" href="index.html"><img src="images/logo.jpg" alt="" width="36" height="36" onerror="this.onerror=null;this.src='images/logo.jpg'">TREKAHOLIC</a>
+ <nav class="m"><a href="index.html">Trang chủ</a><a href="tour.html" class="on">Tour</a><a href="cung-duong.html">Cung đường</a><a href="ve-trekaholic.html">Về Trekaholic</a></nav>
+ <div><a class="tel" href="tel:0912345678">0912 345 678</a><a class="btn" href="#dat-tour">Đặt tour</a></div>
+</div></header>
+
+<div class="hero img"><div class="wrap">
+ <div class="bc">Trang chủ › Tour › Fansipan 3 Ngày 2 Đêm</div>
+ <div class="tags"><span class="tag">Bán chạy</span><span class="tag d">Sa Pa, Lào Cai</span></div>
+ <h1>Fansipan 3 Ngày 2 Đêm</h1>
+ <p>Chinh phục nóc nhà Đông Dương qua cung Sín Chải hoang sơ</p>
+ <div class="meta"><span>★ 4.9 (128 đánh giá)</span><span>3 ngày 2 đêm</span><span>Độ khó: Trung bình khó</span><span>Đỉnh cao nhất 3.143 m</span><span>1.420 khách đã đi</span></div>
+</div></div>
+
+<div class="tabs"><div class="wrap" id="tabs">
+ <a href="#tong-quan" class="on">Tổng quan</a><a href="#lich-trinh">Lịch trình &amp; bản đồ</a><a href="#bao-gom">Bao gồm</a><a href="#hdv">Hướng dẫn viên</a><a href="#danh-gia">Đánh giá</a>
+</div></div>
+
+<main class="wrap cols">
+<div>
+ <section id="tong-quan">
+  <div class="stats">
+   <div class="stat"><span class="ic">↗</span><small>Tổng quãng đường</small><b>38 km</b></div>
+   <div class="stat"><span class="ic">▲</span><small>Độ cao lớn nhất</small><b>3.143 m</b></div>
+   <div class="stat"><span class="ic">☺</span><small>Quy mô nhóm</small><b>6 – 12 khách</b></div>
+   <div class="stat"><span class="ic">●</span><small>Độ khó</small><b>Trung bình khó · 3/5</b></div>
+  </div>
+  <div class="card">
+   <h2 style="font-size:18px">Vì sao nên chọn cung Sín Chải?</h2>
+   <p style="margin-bottom:8px;color:#444">Sín Chải là con đường mòn lâu đời nhất lên Fansipan, đi qua thung lũng ruộng bậc thang của người H'Mông, rừng trúc già và những vạt rừng nguyên sinh còn gần như nguyên vẹn. Đây là cung có cảnh đẹp đa dạng nhất nhưng cũng ít khách du lịch nhất trong ba cung phổ biến.</p>
+   <p style="color:#444">Trekaholic tổ chức nhóm nhỏ tối đa 12 khách với tỷ lệ 1 hướng dẫn viên cho 6 khách và 1 porter cho 2 khách. Mỗi đoàn đều có bộ đàm, túi sơ cứu và bình oxy mini mang theo suốt hành trình.</p>
+   <div class="chk"><div>Cung Sín Chải ít người qua lại, rừng nguyên sinh còn nguyên vẹn</div><div>Ngủ đêm trong lán gỗ giữa rừng, ăn tối cùng đầu bếp người H'Mông</div><div>Porter chuyên nghiệp lo toàn bộ hành lý nặng</div><div>Đón bình minh trên đỉnh Fansipan 3.143m</div><div>Xuống núi bằng cáp treo, không lo đau gối</div></div>
+   <div class="gal"><div class="img" style="background-image:url('images/tour-rung-gia.png'),linear-gradient(#35553f,#16241b)" aria-label="Đường trekking giữa rừng già"></div><div class="img" style="background-image:url('images/tour-bua-toi.png'),linear-gradient(#1c3350,#e8590c)" aria-label="Bữa tối cùng người bản địa trong lán nghỉ"></div><div class="img" style="background-image:url('images/tour-dinh-fansipan.png'),linear-gradient(#5d8a4a,#1d3a1a)" aria-label="Khung cảnh trên đỉnh Fansipan"></div><div class="img" style="background-image:url('images/tour-cap-treo.png'),linear-gradient(#f1a65b,#8aa9c9)" aria-label="Trekking xuống núi bằng cáp treo"></div></div>
+  </div>
+ </section>
+
+ <section id="lich-trinh">
+  <div class="eb">Lịch trình &amp; bản đồ</div><h2>Ba ngày trên cung Sín Chải</h2>
+  <div class="card chart">
+   <h3>Biểu đồ độ cao toàn tuyến</h3>
+   <p style="font-size:12px;color:var(--mu)">Rê chuột để xem độ cao từng điểm, bấm vào biểu đồ để nhảy tới vị trí đó trên bản đồ.</p>
+   <div class="leg"><span style="color:var(--g)">● Đường mòn</span><span style="color:var(--o)">● Vị trí đang xem</span></div>
+   <div id="chartbox" style="position:relative"><svg id="elev" viewBox="0 0 560 150"></svg><div class="tip" id="tip" hidden></div></div>
+   <div class="dtabs" id="dtabs"></div>
+  </div>
+  <div class="days">
+   <div id="daylist"></div>
+   <div class="card mapc">
+    <h3>Bản đồ tuyến đường</h3><div style="font-size:11px;color:var(--mu)" id="mapsub"></div>
+    <iframe id="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Bản đồ"></iframe>
+    <div class="stoplist" id="stoplist"></div>
+   </div>
+  </div>
+ </section>
+
+ <section>
+  <div class="card lead">
+   <div class="img"><span class="tag" style="align-self:flex-start;margin-bottom:8px">Gửi trong 1 phút</span><h3 style="font-size:19px">Lịch trình chi tiết của Fansipan 3 Ngày 2 Đêm</h3><p style="font-size:12px;margin-top:6px">Toàn bộ đường đi, độ cao và điểm dừng được đóng gói trong một file PDF gọn gàng.</p></div>
+   <form id="lead">
+    <div class="eb">Nhận lịch trình qua email</div><h2 style="font-size:19px;margin:0">Để lại email, nhận ngay file lịch trình</h2>
+    <p style="font-size:12px;color:var(--mu)">Không spam, không gọi làm phiền. Bạn chỉ nhận đúng file lịch trình và thông tin khởi hành khi có chỗ trống.</p>
+    <ul style="list-style:none;padding:0;font-size:12px;display:grid;gap:3px"><li>✓ Bản PDF lịch trình 3 ngày chi tiết tới từng km</li><li>✓ Bảng độ cao, thời gian nghỉ và điểm tiếp nước</li><li>✓ Danh sách hành lý chuẩn bị theo mùa bạn đi</li><li>✓ Mã ưu đãi 300.000 đ cho lần đặt đầu tiên</li></ul>
+    <div class="r2"><label>Họ và tên<input required placeholder="Nguyễn Văn A"></label><label>Email nhận file<input required type="email" placeholder="ban@email.com"></label></div>
+    <label>Dự kiến khởi hành<select id="leadDate"></select></label>
+    <label>Câu hỏi thêm (không bắt buộc)<textarea maxlength="500" placeholder="Ví dụ: mình đi cùng 2 người, muốn biết thể lực cần chuẩn bị thế nào..."></textarea></label>
+    <button class="btn" style="padding:12px">Gửi lịch trình cho tôi</button>
+    <div class="ok" id="ok">Đã gửi lịch trình cho bạn. Nhớ kiểm tra cả mục Quảng cáo/Spam nhé.</div>
+   </form>
+  </div>
+ </section>
+
+ <section id="bao-gom">
+  <div class="eb">Chi phí tour</div><h2>Giá tour bao gồm những gì?</h2>
+  <div class="inc">
+   <div class="card yes"><h3 style="margin-bottom:10px">Đã bao gồm</h3><ul><li>Hướng dẫn viên tiếng Việt chuyên nghiệp suốt 3 ngày</li><li>Porter hỗ trợ hành lý chung (tối đa 7kg/khách)</li><li>2 đêm nghỉ trong lán gỗ (đệm, túi ngủ, gối)</li><li>5 bữa chính + 2 bữa sáng + trà gừng nóng</li><li>Vé tham quan vườn quốc gia Hoàng Liên</li><li>Vé cáp treo Fansipan chiều xuống</li><li>Bảo hiểm du lịch mức 100.000.000 đ/khách</li><li>Gậy trekking và áo mưa dùng chung</li></ul></div>
+   <div class="card no"><h3 style="margin-bottom:10px">Không bao gồm</h3><ul><li>Xe khách Hà Nội – Sa Pa khứ hồi (có thể đặt thêm 480.000 đ/khách)</li><li>Đồ uống có cồn và chi phí cá nhân</li><li>Tiền tip cho HDV và porter (khuyến khích 200.000 đ/khách)</li><li>Phụ thu phòng đơn nếu có</li></ul></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h3>Hành lý nên mang theo</h3><div class="chips"><span>Giày trekking bám tốt, đã đi quen chân</span><span>Áo khoác gió 3 lớp và 2 bộ quần áo nhanh khô</span><span>Bình nước 1,5 lít trở lên</span><span>Kem chống nắng, mũ, găng tay mỏng</span><span>Đèn pin đầu và pin dự phòng</span></div></div>
+ </section>
+
+ <section id="hdv">
+  <div class="eb">Người dẫn đường</div><h2>Hướng dẫn viên phụ trách</h2>
+  <div class="guide-list">
+   <div class="card guide"><div class="img"><img src="images/guide-nam.png" alt="Hướng dẫn viên nam trên cung trekking" onerror="this.onerror=null;this.src='images/story.jpg.png'"></div><div><b>Lý A Sử</b><div style="color:var(--g);font-size:12px;font-weight:600">Head Guide cung Sín Chải</div><p style="font-size:12.5px;margin:4px 0;color:#444">Sinh ra ở Tả Van, anh Sử thuộc từng khúc quanh của cung Sín Chải. Anh từng dẫn hơn 480 đoàn, trong đó có nhiều đoàn trekking nhiều ngày và các nhóm chụp ảnh chuyên nghiệp.</p><div style="font-size:11px;color:var(--mu)">9 năm dẫn Fansipan · 480 chuyến · Việt, Anh, H'Mông</div></div></div>
+   <div class="card guide"><div class="img"><img src="images/guide-nu.png" alt="Hướng dẫn viên nữ trên cung trekking" onerror="this.onerror=null;this.src='images/vy.jpg'"></div><div><b>Hướng dẫn viên nữ</b><div style="color:var(--g);font-size:12px;font-weight:600">Guide đồng hành cung Sín Chải</div><p style="font-size:12.5px;margin:4px 0;color:#444">Đồng hành cùng đoàn trên cung đường, hỗ trợ khách trong suốt hành trình và góp phần giữ nhịp đi an toàn, vừa sức.</p><div style="font-size:11px;color:var(--mu)">Trekking nhóm nhỏ · Hỗ trợ khách · An toàn hành trình</div></div></div>
+  </div>
+ </section>
+
+ <section id="danh-gia">
+  <div class="eb">Đánh giá</div><h2>Khách đã đi nói gì</h2>
+  <div class="rv">
+   <div class="card" style="text-align:center"><div class="score">4.9</div><div style="color:var(--o)">★★★★★</div><div style="font-size:11px;color:var(--mu);margin-bottom:8px">128 đánh giá đã xác thực</div>
+    <div class="bar">5<i><b style="width:88%"></b></i>88%</div><div class="bar">4<i><b style="width:9%"></b></i>9%</div><div class="bar">3<i><b style="width:3%"></b></i>3%</div><div class="bar">2<i><b style="width:0"></b></i>0%</div><div class="bar">1<i><b style="width:0"></b></i>0%</div></div>
+   <div class="card rc"><span class="st">★★★★★</span><b>Nguyễn Thanh Hà</b><div style="font-size:10px;color:var(--mu)">Hà Nội · 11/2026</div><p style="margin-top:6px"><b>Cung Sín Chải đẹp hơn mong đợi</b><br>Mình đi 3 ngày 2 đêm, nhóm 8 người. Anh Sử dẫn đi chậm vừa sức, cứ 40 phút lại nghỉ. Bữa tối ở lán 2.200m nóng và ngon bất ngờ. Điểm trừ duy nhất là đoạn dốc ngày 2 hơi vất, ai chưa quen nên tập trước 2 tuần.</p></div>
+   <div class="card rc"><span class="st">★★★★★</span><b>Trần Minh Khoa</b><div style="font-size:10px;color:var(--mu)">TP.HCM · 10/2026</div><p style="margin-top:6px"><b>Tổ chức chuyên nghiệp, an toàn</b><br>Đoàn có bộ đàm và bình oxy riêng nên rất yên tâm. Mình bị đau gối ngày 3, porter hỗ trợ balo và anh Sử đưa thuốc giảm đau ngay. Đúng là tour dành cho người mới nhưng vẫn đủ cảm giác phiêu lưu.</p></div>
+   <div></div>
+   <div class="card rc" style="grid-column:span 2"><span class="st">★★★★</span><b>Lê Thu Trang</b><div style="font-size:10px;color:var(--mu)">Đà Nẵng · 09/2026</div><p style="margin-top:6px"><b>Biểu đồ độ cao rất hữu ích</b><br>Mình chọn tour vì trang web có biểu đồ độ cao rõ ràng từng ngày, nhờ vậy chuẩn bị thể lực đúng. Trải nghiệm thực tế khớp khoảng 90% với những gì ghi trên lịch trình. Sẽ đặt lại cung này vào mùa lúa chín.</p></div>
+  </div>
+ </section>
+
+ <div class="cta"><div><h3 style="font-size:18px">Còn 4 chỗ cho khởi hành 09/01/2027</h3><div style="font-size:12px;opacity:.8">Đặt trước 14 ngày để nhận ưu đãi sớm.</div></div><a class="btn" href="#dat-tour">Giữ chỗ ngay</a></div>
+</div>
+
+<aside class="card book" id="dat-tour">
+ <div style="display:flex;justify-content:space-between;align-items:flex-start"><div><small style="font-size:10px;color:var(--mu);text-transform:uppercase">Giá từ</small><div class="price">4.290.000 đ</div><div style="font-size:11px;color:var(--mu)">/ khách · đã gồm thuế &amp; phí</div></div><div style="text-align:right"><div class="old">5.190.000đ</div><span class="save">Tiết kiệm 743.931 đ</span></div></div>
+ <div class="warn" id="warn"></div>
+ <label>Chọn ngày khởi hành<select id="date"></select></label>
+ <label style="margin-top:10px">Số khách<div class="qty"><button id="minus" type="button">−</button><b id="qn">2 khách</b><button id="plus" type="button">+</button></div></label>
+ <div class="prog"><i id="pg"></i></div><div style="font-size:10px;color:var(--mu);margin:-6px 0 10px" id="seat"></div>
+ <div class="row"><span id="calc"></span><span id="sub"></span></div>
+ <div class="row"><span>Đặt cọc hôm nay (30%)</span><span id="dep"></span></div>
+ <div class="tot"><span>Tổng cộng</span><b id="total"></b></div>
+ <button class="btn" type="button" id="bookbtn">Đặt tour ngay</button>
+ <a class="btn line" href="tel:0912345678">Gọi tư vấn 0912 345 678</a>
+ <div class="trust"><span>✓ Huỷ miễn phí trước 48 giờ</span><span>✓ HDV bản địa, tỷ lệ 1:6</span><span>✓ Không phát sinh chi phí ẩn</span></div>
+</aside>
+</main>
+<footer>© 2026 Trekaholic · 0912 345 678</footer>
+
+<script>
+const PRICE=4290000, fmt=n=>n.toLocaleString('vi-VN')+' đ';
+/* ====== DỮ LIỆU: sửa ở đây ====== */
+const PTS=[ // [km, độ cao m, tên, lat, lng, ngày]
+ [0,1600,'Văn phòng Trekaholic, Sa Pa',22.3364,103.8438,0],
+ [6,1800,'Bản Sín Chải',22.3600,103.8100,0],
+ [10,2000,'Thác Sín Chải',22.3500,103.8000,0],
+ [12,2200,'Lán nghỉ 2.200m',22.3400,103.7850,0],
+ [19,2350,'Rừng trúc già',22.3380,103.7800,1],
+ [23,2580,'Đèo mây',22.3450,103.7760,1],
+ [26,2800,'Trạm Tôn 2.800m',22.3516,103.7735,1],
+ [34,3143,'Đỉnh Fansipan 3.143m',22.3033,103.7750,2],
+ [38,2600,'Ga cáp treo Sa Pa',22.3330,103.8430,2]];
+const DAYS=[
+ {t:'Sa Pa – Bản Sín Chải – Lán nghỉ 2.200m',s:'Khởi động nhẹ qua thung lũng ruộng bậc thang',km:'12 km',up:'+600 m',h:'5 – 6 giờ',r:'1.600 m → 2.200 m',rng:'0 – 12 km',lbl:'Sa Pa',
+  d:'Đoàn tập kết tại văn phòng Trekaholic ở trung tâm Sa Pa lúc 8h00, kiểm tra hành lý và nhận gậy trekking. Sau khi ăn sáng, cả đoàn theo đường mòn nhỏ xuống thung lũng Sín Chải, nơi ruộng bậc thang đang vào vụ. Buổi chiều leo dốc dần vào rừng, kết thúc ngày tại lán gỗ 2.200m với bữa tối nấu tại chỗ.',
+  tg:['Ruộng bậc thang Sín Chải','Thác nước rừng già','Bữa tối tại lán gỗ']},
+ {t:'Lán nghỉ – Rừng trúc – Trạm Tôn 2.800m',s:'Ngày dài nhất, xuyên rừng nguyên sinh',km:'14 km',up:'+650 m',h:'7 – 8 giờ',r:'2.200 m → 2.800 m',rng:'12 – 26 km',lbl:'Lán nghỉ',
+  d:'Ngày thứ hai là thử thách thật sự: đường mòn liên tục lên xuống qua rừng già, có những đoạn dốc 45 độ cần bám rễ cây. Đoàn nghỉ trưa tại một bãi đất trống có view nhìn xuống thung lũng Mường Hoa. Đến chiều, cả đoàn tới Trạm Tôn 2.800m, nơi có lán nghỉ kiên cố hơn và view hoàng hôn rất rộng.',
+  tg:['Rừng trúc già','View thung lũng Mường Hoa','Hoàng hôn tại Trạm Tôn']},
+ {t:'Trạm Tôn – Đỉnh Fansipan 3.143m – Cáp treo về Sa Pa',s:'Chạm nóc nhà Đông Dương trước bình minh',km:'12 km',up:'+350 m',h:'6 – 7 giờ',r:'2.800 m → 2.600 m',rng:'26 – 38 km',lbl:'Trạm Tôn',
+  d:'Xuất phát từ 3h30 sáng với đèn pin đầu để kịp đón bình minh trên đỉnh Fansipan 3.143m. Sau khi chụp ảnh cột mốc và ăn sáng, cả đoàn đi xuống ga cáp treo và về lại Sa Pa vào đầu giờ chiều.',
+  tg:['Bình minh trên đỉnh','Cột mốc 3.143m','Cáp treo Fansipan']}];
+const DATES=['Thứ Bảy, 09/01/2027 – còn 4 chỗ','Thứ Bảy, 23/01/2027 – còn 8 chỗ','Thứ Bảy, 06/02/2027 – còn 10 chỗ'];
+let cur=0, pt=0, guests=2;
+/* ====== BẢN ĐỒ (Google Maps embed, không cần API key) ====== */
+const map=document.getElementById('map');
+function setMap(i){pt=i;const p=PTS[i];map.src=`https://www.google.com/maps?q=${p[3]},${p[4]}&z=13&t=k&output=embed`;drawStops();drawChart();}
+function drawStops(){const d=DAYS[cur];document.getElementById('mapsub').textContent='Ngày '+(cur+1)+' · '+d.km;
+ document.getElementById('stoplist').innerHTML=PTS.map((p,i)=>p[5]===cur||(cur===0&&false)?`<button class="${i===pt?'on':''}" onclick="setMap(${i})"><span>${p[2]}</span><span style="color:var(--mu)">${p[1].toLocaleString('vi-VN')} m</span></button>`:'').join('');}
+/* ====== BIỂU ĐỒ ĐỘ CAO ====== */
+const W=560,H=150,P=34,maxK=38,minE=1400,maxE=3200;
+const X=k=>P+(W-P-6)*k/maxK, Y=e=>H-18-(H-30)*(e-minE)/(maxE-minE);
+function drawChart(){const s=document.getElementById('elev');
+ const line=PTS.map(p=>X(p[0])+','+Y(p[1])).join(' ');
+ let h=[3143,2800,2200,1600].map(e=>`<line x1="${P}" x2="${W}" y1="${Y(e)}" y2="${Y(e)}" stroke="#e7e3da"/><text x="2" y="${Y(e)+3}" font-size="9" fill="#6b716d">${e.toLocaleString('vi-VN')}</text>`).join('');
+ h+=`<polygon points="${X(0)},${H-18} ${line} ${X(38)},${H-18}" fill="#bfe0cd" opacity=".8"/><polyline points="${line}" fill="none" stroke="#0b5d3b" stroke-width="2"/>`;
+ h+=PTS.map((p,i)=>`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="${i===pt?6:3.5}" fill="${i===pt?'#e8590c':'#0b5d3b'}" stroke="#fff" stroke-width="1.5" style="cursor:pointer" data-i="${i}"/>`).join('');
+ h+=[0,38].map(k=>`<text x="${X(k)}" y="${H-4}" font-size="9" fill="#6b716d" text-anchor="${k?'end':'start'}">${k} km</text>`).join('');
+ s.innerHTML=h;
+ s.querySelectorAll('circle').forEach(c=>{const i=+c.dataset.i,p=PTS[i];
+  c.onmouseenter=()=>{const t=document.getElementById('tip');t.hidden=false;t.textContent=p[2]+' · '+p[1].toLocaleString('vi-VN')+' m · km '+p[0];const r=s.getBoundingClientRect();t.style.left=(X(p[0])/W*r.width)+'px';t.style.top=(Y(p[1])/H*r.height)+'px'};
+  c.onmouseleave=()=>document.getElementById('tip').hidden=true;
+  c.onclick=()=>{cur=p[5];setMap(i);drawDays();}});}
+/* ====== NGÀY ====== */
+function drawDays(){
+ document.getElementById('dtabs').innerHTML=DAYS.map((d,i)=>`<button class="dtab ${i===cur?'on':''}" onclick="selDay(${i})"><small><span>Ngày ${i+1}</span><span>${d.rng}</span></small><b>${d.lbl}</b></button>`).join('');
+ document.getElementById('daylist').innerHTML=DAYS.map((d,i)=>`<div class="day ${i===cur?'on':''}"><button onclick="selDay(${i})"><span class="n">N${i+1}</span><span><b>${d.t}</b><br><span style="font-size:12px;color:var(--mu)">${d.s}</span><span class="sm"><span>${d.km}</span><span>${d.up}</span><span>${d.h}</span><span>${d.r}</span></span></span><span class="chev">⌄</span></button>
+  <div class="body"><div class="img" style="background-image:url('${['images/sinchai.jpg.png','images/muong-hoa.jpg','images/fansipang-dinh.jpg.png'][i]}'),linear-gradient(${['#8fa99a,#3b5b4b','#3c6b3c,#142614','#e9a24d,#3a2a1a'][i]})"></div><p style="font-size:12.5px;color:#444">${d.d}</p>${d.tg.map(x=>`<span class="pill">${x}</span>`).join('')}
+  <div class="stops">${PTS.map((p,j)=>p[5]===i?`<button class="${j===pt?'on':''}" onclick="setMap(${j})">${p[2]}<span>${p[1].toLocaleString('vi-VN')} m</span></button>`:'').join('')}</div></div></div>`).join('');}
+function selDay(i){cur=i;pt=PTS.findIndex(p=>p[5]===i);setMap(pt);drawDays();}
+/* ====== ĐẶT TOUR ====== */
+const sel=document.getElementById('date'),ld=document.getElementById('leadDate');
+sel.innerHTML=ld.innerHTML=DATES.map(d=>`<option>${d}</option>`).join('');
+function calc(){const left=4,tot=guests*PRICE;
+ document.getElementById('qn').textContent=guests+' khách';
+ document.getElementById('calc').textContent=fmt(PRICE)+' × '+guests+' khách';
+ document.getElementById('sub').textContent=fmt(tot);document.getElementById('dep').textContent=fmt(Math.round(tot*.3));
+ document.getElementById('total').textContent=fmt(tot);
+ document.getElementById('pg').style.width=((12-left)/12*100)+'%';
+ document.getElementById('seat').textContent='Đã đặt '+(12-left)+'/12 chỗ';
+ document.getElementById('warn').textContent='Còn '+left+' chỗ cho khởi hành 09/01/2027';}
+document.getElementById('minus').onclick=()=>{guests=Math.max(1,guests-1);calc()};
+document.getElementById('plus').onclick=()=>{guests=Math.min(4,guests+1);calc()};
+document.getElementById('bookbtn').onclick=()=>alert('Đặt tour: '+guests+' khách. (Hãy nối nút này với form/Zalo/API của bạn.)');
+document.getElementById('lead').onsubmit=e=>{e.preventDefault();document.getElementById('ok').style.display='block'};
+/* tab đang xem */
+const links=[...document.querySelectorAll('#tabs a')];
+addEventListener('scroll',()=>{let c=links[0];links.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s&&s.getBoundingClientRect().top<160)c=a});links.forEach(a=>a.classList.toggle('on',a===c))});
+calc();drawDays();setMap(0);
+</script>
+</body>
+</html>

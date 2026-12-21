@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trekaholic – Trekking nhóm nhỏ Tây Bắc Việt Nam</title>
+<link rel="icon" type="image/jpeg" href="images/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0b5d3b;--g2:#e6f3ec;--o:#e8590c;--bg:#fbf9f4;--ink:#1c1f1d;--mu:#6b716d;--ln:#e7e3da}
+*{box-sizing:border-box;margin:0}
+body{font:14px/1.6 'Be Vietnam Pro',system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:56px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.18em}
+.logo img{width:36px;height:36px;border-radius:50%;display:block;flex:none}.logo i{width:26px;height:26px;border-radius:7px;background:var(--g);display:grid;place-items:center;color:#fff;font-style:normal;font-size:14px;letter-spacing:0}
+nav.m{display:flex;gap:26px;font-size:12.5px}nav.m a:hover,nav.m a.on{color:var(--g);font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:99px;background:var(--g);color:#fff;font-weight:700;padding:10px 20px;font-size:13px;cursor:pointer}
+.btn.ghost{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.5)}
+.btn:hover{filter:brightness(1.12)}
+.tel{font-size:12.5px;margin-right:12px}
+
+/* HERO */
+.hero{position:relative;color:#fff;min-height:475px;display:flex;align-items:center;overflow:hidden;
+ background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,.05) 70%),url('images/lao-than.jpg.png') center/cover,
+ linear-gradient(180deg,#2a2018 0%,#8a4a22 40%,#e9a24d 65%,#1b1a14 100%)}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#f4a261;margin-bottom:4px}
+.hero p.lead{max-width:420px;margin:6px 0 18px;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.trust{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:12px;margin-top:22px}
+
+/* ===== CHỮ 3D XOAY 360° ===== */
+.fx{display:inline-block;filter:drop-shadow(0 22px 16px rgba(0,0,0,.55)) drop-shadow(0 4px 3px rgba(0,0,0,.4))}
+.persp{perspective:900px;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.persp.drag{cursor:grabbing}
+.stage{position:relative;transform-style:preserve-3d;will-change:transform}
+.ly{display:block;position:absolute;left:0;top:0;white-space:nowrap}
+.ly.front{position:relative}
+.t3d{font-size:clamp(46px,9.4vw,92px);line-height:1.05;font-weight:800;letter-spacing:.01em;margin:0}
+.hint{font-size:11px;opacity:.75;margin-top:6px}
+.floor{height:14px;width:min(420px,72vw);margin:4px 0 0 8px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);filter:blur(4px);transform-origin:center;transition:transform .1s linear}
+
+/* TOUR NỔI BẬT */
+section.s{padding:44px 0}
+.eb{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--g)}
+.sh{display:flex;justify-content:space-between;align-items:end;margin-bottom:16px}
+.sh h2{font-size:24px;font-weight:800}.sh a{font-size:12px;font-weight:700;color:var(--g)}
+.grid{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:1fr 1fr;gap:10px;height:238px}
+.tc{position:relative;border-radius:16px;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;background-size:cover;background-position:center}
+.tc:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.75))}
+.tc>*{position:relative;z-index:1}
+.tc.big{grid-row:span 2;height:100%}
+.tc.big h3{font-size:19px}
+.tc small{font-size:9.5px;font-weight:700;letter-spacing:.06em;color:#f4a261;text-transform:uppercase}
+.tc b{font-size:12px}
+.pill{align-self:flex-start;background:var(--o);font-size:9px;font-weight:700;border-radius:99px;padding:2px 9px;margin-bottom:6px;text-transform:uppercase}
+.mt{display:flex;gap:14px;font-size:10px;margin-top:6px}
+.tc.big{background-image:url('images/fansipang-dinh.jpg.png'),linear-gradient(160deg,#e9a24d,#3d5a2c 70%,#16241b)}
+.tc.a{background-image:url('images/muong-hoa.jpg'),linear-gradient(135deg,#475a4f,#1c2620)}
+.tc.b{background-image:url('images/lung-cung.jpg'),linear-gradient(135deg,#1c3350,#0d1a2b)}
+.tc:hover{box-shadow:0 10px 26px rgba(0,0,0,.25)}
+
+/* ƯU ĐIỂM */
+.feat{background:#f6f3ec;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+.fg{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:30px 0}
+.fi{width:26px;height:26px;border-radius:7px;background:#c9ead8;color:var(--g);display:grid;place-items:center;margin-bottom:8px;font-size:12px}
+.fg b{font-size:12px;display:block}.fg span{font-size:11px;color:var(--mu)}
+
+footer{background:#0b0b0a;color:#b9c2bc;padding:36px 0 20px;font-size:12px}
+.fc{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:28px}
+footer h4{color:#fff;font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+footer a{display:block;margin-bottom:6px;color:#e5ebe7}footer a:hover{color:#fff}
+.bot{border-top:1px solid #26302a;margin-top:26px;padding-top:12px;display:flex;justify-content:space-between;gap:12px;font-size:10.5px;color:#7d8780}
+@media(max-width:860px){nav.m,.tel{display:none}.grid{height:auto;grid-template-columns:1fr}.tc{min-height:170px}.tc.big{grid-row:auto;min-height:260px}.fg,.fc{grid-template-columns:1fr 1fr}.bot{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){.persp{cursor:default}}
+</style>
+</head>
+<body>
+<header><div class="wrap hd">
+ <a class="logo" href="index.html"><img src="images/logo.jpg" alt="" width="36" height="36" onerror="this.onerror=null;this.src='images/logo.jpg'">TREKAHOLIC</a>
+ <nav class="m"><a href="index.html" class="on">Trang chủ</a><a href="tour.html">Tour</a><a href="cung-duong.html">Cung đường</a><a href="ve-trekaholic.html">Về Trekaholic</a></nav>
+ <div><a class="tel" href="tel:0912345678">0912 345 678</a><a class="btn" href="tour.html#dat-tour">Đặt tour</a></div>
+</div></header>
+
+<div class="hero"><div class="wrap">
+ <div class="eyebrow">Trekking nhóm nhỏ · Tây Bắc Việt Nam</div>
+
+ <div class="fx">
+  <div class="persp" id="persp" title="Kéo để xoay chữ">
+   <h1 class="t3d stage" id="stage" aria-label="Trekaholic"><span class="ly front" id="front">TREKAHOLIC</span></h1>
+  </div>
+ </div>
+ <div class="floor" id="floor"></div>
+
+ <p class="lead">Những cung đường mòn ít người qua lại, hướng dẫn viên bản địa và porter chuyên nghiệp. Bạn chỉ cần đi, phần còn lại để Trekaholic lo.</p>
+ <div class="cta"><a class="btn" href="tour.html">Xem tour Fansipan 3N2Đ →</a><a class="btn ghost" href="cung-duong.html">Khám phá cung đường</a></div>
+ <div class="trust"><span><b>4.9</b> <span style="color:var(--o)">★★★★★</span> 128 đánh giá</span><span>1.420 khách đã đồng hành</span><span>Bảo hiểm 100 triệu/khách</span></div>
+</div></div>
+
+<section class="s"><div class="wrap">
+ <div class="sh"><div><div class="eb">Tour nổi bật</div><h2>Cung đường được chọn nhiều nhất</h2></div><a href="tour.html">Xem tất cả tour →</a></div>
+ <div class="grid">
+  <a class="tc big" href="tour.html"><span class="pill">3 ngày 2 đêm</span><h3>Fansipan 3 Ngày 2 Đêm</h3><span style="font-size:11px">Chinh phục nóc nhà Đông Dương qua cung Sín Chải hoang sơ</span><div class="mt"><span>Sa Pa, Lào Cai</span><span>38 km</span><span>3.143 m</span><span>4.290.000 đ</span></div></a>
+  <a class="tc a" href="cung-duong.html"><small>Cung Sín Chải</small><b>Rừng thông sương mù trên đường lên Fansipan</b></a>
+  <a class="tc b" href="cung-duong.html"><small>Cung Sín Chải</small><b>Lán nghỉ đêm trên độ cao 2.200m</b></a>
+ </div>
+</div></section>
+
+<div class="feat"><div class="wrap fg">
+ <div><div class="fi">↗</div><b>Cung đường độc quyền</b><span>Khảo sát thực địa từng tháng, tránh tuyến quá tải.</span></div>
+ <div><div class="fi">☺</div><b>HDV bản địa</b><span>Tỷ lệ 1 HDV cho 6 khách, am hiểu văn hoá địa phương.</span></div>
+ <div><div class="fi">✓</div><b>An toàn là ưu tiên</b><span>Bộ đàm, bình oxy mini và sơ cứu mang theo suốt tour.</span></div>
+ <div><div class="fi">❦</div><b>Du lịch có trách nhiệm</b><span>Không rác nhựa dùng một lần, ủng hộ homestay địa phương.</span></div>
+</div></div>
+
+<footer><div class="wrap">
+ <div class="fc">
+  <div><a class="logo" href="index.html" style="color:#fff;margin-bottom:10px"><img src="images/logo.jpg" alt="" width="36" height="36" onerror="this.onerror=null;this.src='images/logo.jpg'">TREKAHOLIC</a><p style="color:#f4a261">Đơn vị tổ chức trekking nhóm nhỏ tại Tây Bắc từ 2019. Mỗi hành trình đều có hướng dẫn viên địa phương và porter chuyên nghiệp.</p></div>
+  <div><h4>Tour nổi bật</h4><a href="tour.html">Fansipan 3N2Đ · Cung Sín Chải</a><a href="tour.html">Tà Năng – Phan Dũng 2N1Đ</a><a href="tour.html">Lảo Thẩn 2N1Đ</a></div>
+  <div><h4>Hỗ trợ</h4><a href="#">Chính sách huỷ tour</a><a href="#">Bảo hiểm hành trình</a><a href="#">Chuẩn bị thể lực</a><a href="#">Hỏi đáp thường gặp</a></div>
+  <div><h4>Liên hệ</h4><a>018 Mường Hoa, Sa Pa, Lào Cai</a><a href="tel:0912345678">0912 345 678</a><a href="mailto:hello@trekaholic.vn">hello@trekaholic.vn</a></div>
+ </div>
+ <div class="bot"><span>© 2026 Trekaholic. Giấy phép kinh doanh lữ hành (điền số giấy phép của bạn)</span><span>Website phục vụ đồ án Phát triển ứng dụng thương mại điện tử.</span></div>
+</div></footer>
+
+<script>
+/* ===== CHỮ 3D: xếp nhiều lớp chữ theo trục Z để có độ dày thật, xoay quanh trục Y ===== */
+(function(){
+ const stage=document.getElementById('stage'),front=document.getElementById('front'),
+       persp=document.getElementById('persp'),floor=document.getElementById('floor');
+ const TEXT=front.textContent, DEPTH=26, LAYERS=22;      // DEPTH: độ dày (px) · LAYERS: số lớp
+ // lớp phía sau: xanh đậm dần để tạo cảm giác khối
+ for(let i=LAYERS;i>=1;i--){
+  const s=document.createElement('span');s.className='ly';s.setAttribute('aria-hidden','true');s.textContent=TEXT;
+  const t=i/LAYERS, z=-(DEPTH*t);
+  s.style.transform='translateZ('+z+'px)';
+  s.style.color='hsl(155,'+(70-t*20)+'%,'+(30-t*18)+'%)';
+  stage.insertBefore(s,front);
+ }
+ front.style.transform='translateZ(0)';front.style.color='#fff';
+ front.style.textShadow='0 0 1px rgba(255,255,255,.6)';
+ // đặt tâm xoay ở giữa chữ + dịch để độ dày cân hai bên
+ stage.style.transformOrigin='50% 50% '+(-DEPTH/2)+'px';
+
+ let ang=-18, vel=.45, dragging=false, hover=false, lastX=0, inertia=0;
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function render(){
+  stage.style.transform='rotateX(-4deg) rotateY('+ang+'deg)';
+  floor.style.transform='scaleX('+(.55+.45*Math.abs(Math.cos(ang*Math.PI/180)))+')';
+ }
+ function tick(){
+  if(!dragging){
+   if(Math.abs(inertia)>.02){ang+=inertia;inertia*=.95}
+   else if(!hover&&!reduce){ang+=vel}
+  }
+  render();requestAnimationFrame(tick);
+ }
+ persp.addEventListener('pointerenter',()=>hover=true);
+ persp.addEventListener('pointerleave',()=>{hover=false});
+ persp.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;inertia=0;persp.classList.add('drag');persp.setPointerCapture(e.pointerId)});
+ persp.addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-lastX;lastX=e.clientX;ang+=dx*.6;inertia=dx*.6});
+ const end=()=>{dragging=false;persp.classList.remove('drag')};
+ persp.addEventListener('pointerup',end);persp.addEventListener('pointercancel',end);
+ persp.addEventListener('dblclick',()=>{inertia=14});  // bấm đúp: quay mạnh một vòng
+ tick();
+})();
+</script>
+</body>
+</html>
