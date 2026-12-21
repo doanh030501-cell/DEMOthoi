@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="utf-8">
@@ -203,8 +203,8 @@ footer{background:#17201a;color:#b9c2bc;padding:26px 0;font-size:12px;text-align
  <section id="hdv">
   <div class="eb">Người dẫn đường</div><h2>Hướng dẫn viên phụ trách</h2>
   <div class="guide-list">
-   <div class="card guide"><div class="img"><img src="images/guide-nam.png" alt="Hướng dẫn viên nam trên cung trekking" onerror="this.onerror=null;this.src='images/story.jpg.png'"></div><div><b>Lý A Sử</b><div style="color:var(--g);font-size:12px;font-weight:600">Head Guide cung Sín Chải</div><p style="font-size:12.5px;margin:4px 0;color:#444">Sinh ra ở Tả Van, anh Sử thuộc từng khúc quanh của cung Sín Chải. Anh từng dẫn hơn 480 đoàn, trong đó có nhiều đoàn trekking nhiều ngày và các nhóm chụp ảnh chuyên nghiệp.</p><div style="font-size:11px;color:var(--mu)">9 năm dẫn Fansipan · 480 chuyến · Việt, Anh, H'Mông</div></div></div>
-   <div class="card guide"><div class="img"><img src="images/guide-nu.png" alt="Hướng dẫn viên nữ trên cung trekking" onerror="this.onerror=null;this.src='images/vy.jpg'"></div><div><b>Hướng dẫn viên nữ</b><div style="color:var(--g);font-size:12px;font-weight:600">Guide đồng hành cung Sín Chải</div><p style="font-size:12.5px;margin:4px 0;color:#444">Đồng hành cùng đoàn trên cung đường, hỗ trợ khách trong suốt hành trình và góp phần giữ nhịp đi an toàn, vừa sức.</p><div style="font-size:11px;color:var(--mu)">Trekking nhóm nhỏ · Hỗ trợ khách · An toàn hành trình</div></div></div>
+   <div class="card guide"><div class="img"><img src="images/guide-nam.png" alt="Hướng dẫn viên nam trên cung trekking" onerror="this.onerror=null;this.src='images/story.png'"></div><div><b>Lý A Sử</b><div style="color:var(--g);font-size:12px;font-weight:600">Head Guide cung Sín Chải</div><p style="font-size:12.5px;margin:4px 0;color:#444">Sinh ra ở Tả Van, anh Sử thuộc từng khúc quanh của cung Sín Chải. Anh từng dẫn hơn 480 đoàn, trong đó có nhiều đoàn trekking nhiều ngày và các nhóm chụp ảnh chuyên nghiệp.</p><div style="font-size:11px;color:var(--mu)">9 năm dẫn Fansipan · 480 chuyến · Việt, Anh, H'Mông</div></div></div>
+   <div class="card guide"><div class="img"><img src="images/vy.jpg" alt="Hướng dẫn viên nữ trên cung trekking"></div><div><b>Hướng dẫn viên nữ</b><div style="color:var(--g);font-size:12px;font-weight:600">Guide đồng hành cung Sín Chải</div><p style="font-size:12.5px;margin:4px 0;color:#444">Đồng hành cùng đoàn trên cung đường, hỗ trợ khách trong suốt hành trình và góp phần giữ nhịp đi an toàn, vừa sức.</p><div style="font-size:11px;color:var(--mu)">Trekking nhóm nhỏ · Hỗ trợ khách · An toàn hành trình</div></div></div>
   </div>
  </section>
 
@@ -287,7 +287,7 @@ function drawChart(){const s=document.getElementById('elev');
 function drawDays(){
  document.getElementById('dtabs').innerHTML=DAYS.map((d,i)=>`<button class="dtab ${i===cur?'on':''}" onclick="selDay(${i})"><small><span>Ngày ${i+1}</span><span>${d.rng}</span></small><b>${d.lbl}</b></button>`).join('');
  document.getElementById('daylist').innerHTML=DAYS.map((d,i)=>`<div class="day ${i===cur?'on':''}"><button onclick="selDay(${i})"><span class="n">N${i+1}</span><span><b>${d.t}</b><br><span style="font-size:12px;color:var(--mu)">${d.s}</span><span class="sm"><span>${d.km}</span><span>${d.up}</span><span>${d.h}</span><span>${d.r}</span></span></span><span class="chev">⌄</span></button>
-  <div class="body"><div class="img" style="background-image:url('${['images/sinchai.jpg.png','images/muong-hoa.jpg','images/fansipang-dinh.jpg.png'][i]}'),linear-gradient(${['#8fa99a,#3b5b4b','#3c6b3c,#142614','#e9a24d,#3a2a1a'][i]})"></div><p style="font-size:12.5px;color:#444">${d.d}</p>${d.tg.map(x=>`<span class="pill">${x}</span>`).join('')}
+  <div class="body"><div class="img" style="background-image:url('${['images/sinchai.png','images/muong-hoa.jpg','images/fansipang-dinh.png'][i]}'),linear-gradient(${['#8fa99a,#3b5b4b','#3c6b3c,#142614','#e9a24d,#3a2a1a'][i]})"></div><p style="font-size:12.5px;color:#444">${d.d}</p>${d.tg.map(x=>`<span class="pill">${x}</span>`).join('')}
   <div class="stops">${PTS.map((p,j)=>p[5]===i?`<button class="${j===pt?'on':''}" onclick="setMap(${j})">${p[2]}<span>${p[1].toLocaleString('vi-VN')} m</span></button>`:'').join('')}</div></div></div>`).join('');}
 function selDay(i){cur=i;pt=PTS.findIndex(p=>p[5]===i);setMap(pt);drawDays();}
 /* ====== ĐẶT TOUR ====== */
