@@ -71,12 +71,14 @@ footer a{display:block;margin-bottom:6px;color:#e5ebe7}
 .bot{border-top:1px solid #26302a;margin-top:22px;padding-top:12px;font-size:10.5px;color:#7d8780}
 @media(max-width:900px){nav.m,.tel{display:none}.rg,.mapbox,.cl{grid-template-columns:1fr}.yr{grid-template-columns:1fr 1fr}.side{position:static}.fc{grid-template-columns:1fr 1fr}.hero h1{font-size:30px}}
 @media(max-width:560px){.yr{grid-template-columns:1fr}}
+/* Tour dropdown */
+nav.m{align-items:center}.tour-menu{position:relative;height:56px;display:flex;align-items:center}.tour-trigger{display:flex;align-items:center;gap:5px;padding:0;border:0;background:transparent;color:inherit;font:inherit;cursor:pointer}.tour-trigger span{font-size:14px;transition:transform .2s}.tour-dropdown{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);width:min(850px,calc(100vw - 40px));padding:20px 24px;background:#fff;border:1px solid var(--ln);border-radius:0 0 14px 14px;box-shadow:0 16px 32px rgba(20,35,29,.14);grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;z-index:40}.tour-menu.open .tour-dropdown{display:grid}.tour-menu.open .tour-trigger span{transform:rotate(180deg)}.tour-dropdown section{min-width:0}.tour-dropdown h3{font-size:14px;font-weight:800;color:var(--g);margin:0 0 9px}.tour-dropdown section a{display:block;padding:4px 0;font-size:12.5px;font-weight:400!important;color:var(--ink)!important;white-space:normal}.tour-dropdown section a:hover{color:var(--g)!important;text-decoration:underline}@media(max-width:900px){.tour-dropdown{display:none!important}}
 </style>
 </head>
 <body>
 <header><div class="wrap hd">
  <a class="logo" href="index.html"><img src="images/logo.jpg" alt="" width="36" height="36" onerror="this.onerror=null;this.src='images/logo.jpg'">TREKAHOLIC</a>
- <nav class="m"><a href="index.html">Trang chủ</a><a href="tour.html">Tour</a><a href="cung-duong.html" class="on">Cung đường</a><a href="ve-trekaholic.html">Về Trekaholic</a></nav>
+ <nav class="m"><a href="index.html">Trang chủ</a><div class="tour-menu"><button class="tour-trigger" type="button" aria-haspopup="true" aria-expanded="false">Tour <span aria-hidden="true">⌄</span></button><div class="tour-dropdown"><section><h3>Nature Walking</h3><a href="tour.html">8 Nàng Tiên</a><a href="tour.html">Bù Gia Mập</a><a href="tour.html">Tà Đùng – Chư Bluk</a><a href="tour.html">Walking Hòn Bà</a></section><section><h3>Mountain Hiking</h3><a href="tour.html">Bidoup – Tà Giang</a><a href="tour.html">Hiking Đá Bia Phú Yên</a><a href="tour.html">Ngũ Long Công Chúa</a><a href="tour.html">Tà Năng Phan Dũng</a><a href="tour.html">Thác K50</a></section><section><h3>Trekking</h3><a href="tour.html">Ky Quan San</a><a href="tour.html">LangBiang</a><a href="tour.html">Lảo Thẩn</a><a href="tour.html">Lùng Cúng</a><a href="tour.html">Ngũ Chỉ Sơn</a><a href="tour.html">Nhìu Cồ San</a><a href="tour.html">Phu Sa Phìn (Tà Xùa)</a><a href="tour.html">Tà Chì Nhù</a></section></div></div><a href="cung-duong.html" class="on">Cung đường</a><a href="ve-trekaholic.html">Về Trekaholic</a></nav>
  <div><a class="tel" href="tel:0912345678">0912 345 678</a><a class="btn" href="tour.html#dat-tour">Đặt tour</a></div>
 </div></header>
 
@@ -169,6 +171,11 @@ function drawSide(){const s=document.getElementById('side');
  const now=iso(new Date()),up=Object.keys(DEP).sort().filter(k=>k>=now&&visible(k).length).slice(0,4),list=up.length?up:Object.keys(DEP).sort().filter(k=>visible(k).length).slice(0,4);
  s.innerHTML=`<h3>Khởi hành sắp tới</h3>${list.map(k=>visible(k).map(x=>depCard(k,x)).join('')).join('')}<p class="note">Mỗi đoàn tối đa 12 khách. Huỷ miễn phí trước 48 giờ.</p>`}
 drawChips();drawYear();drawSide();goMap('fs');
+</script>
+<script>
+document.querySelectorAll('.tour-trigger').forEach(function(button){button.addEventListener('click',function(){var menu=button.closest('.tour-menu');var open=menu.classList.toggle('open');button.setAttribute('aria-expanded',String(open));});});
+document.addEventListener('click',function(event){document.querySelectorAll('.tour-menu.open').forEach(function(menu){if(!menu.contains(event.target)){menu.classList.remove('open');menu.querySelector('.tour-trigger').setAttribute('aria-expanded','false');}});});
+document.addEventListener('keydown',function(event){if(event.key==='Escape'){document.querySelectorAll('.tour-menu.open').forEach(function(menu){menu.classList.remove('open');menu.querySelector('.tour-trigger').setAttribute('aria-expanded','false');});}});
 </script>
 </body>
 </html>
