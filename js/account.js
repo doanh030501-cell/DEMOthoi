@@ -4,7 +4,8 @@ const accountKey='trekaholic-accounts',sessionKey='trekaholic-user',ordersKey='t
 const get=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key)||JSON.stringify(fallback))}catch{return fallback}};
 const put=(key,value)=>localStorage.setItem(key,JSON.stringify(value));
 const normalize=email=>String(email||'').trim().toLocaleLowerCase('vi');
-const makeSalt=()=>Array.from(crypto.getRandomValues(new Uint8Array(16))).map(byte=>byte.toString(16).padStart(2,'0')).join('');\nconst digest=async value=>{const bytes=new TextEncoder().encode(value);const hash=await crypto.subtle.digest('SHA-256',bytes);return Array.from(new Uint8Array(hash)).map(byte=>byte.toString(16).padStart(2,'0')).join('')};
+const makeSalt=()=>Array.from(crypto.getRandomValues(new Uint8Array(16))).map(byte=>byte.toString(16).padStart(2,'0')).join('');
+const digest=async value=>{const bytes=new TextEncoder().encode(value);const hash=await crypto.subtle.digest('SHA-256',bytes);return Array.from(new Uint8Array(hash)).map(byte=>byte.toString(16).padStart(2,'0')).join('')};
 const authPanel=document.getElementById('auth-panel'),dashboard=document.getElementById('customer-dashboard');
 if(!authPanel||!dashboard)return;
 const loginForm=document.getElementById('login-form'),registerForm=document.getElementById('register-form'),profileForm=document.getElementById('profile-form');
