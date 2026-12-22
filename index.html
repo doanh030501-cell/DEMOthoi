@@ -7,6 +7,7 @@
 <link rel="icon" type="image/jpeg" href="images/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
 <style>
 :root{--g:#0b5d3b;--g2:#e6f3ec;--o:#e8590c;--bg:#fbf9f4;--ink:#1c1f1d;--mu:#6b716d;--ln:#e7e3da}
 *{box-sizing:border-box;margin:0}
@@ -80,6 +81,7 @@ footer a{display:block;margin-bottom:6px;color:#e5ebe7}footer a:hover{color:#fff
 nav.m{align-items:center}.tour-menu{position:relative;height:56px;display:flex;align-items:center}.tour-trigger{display:flex;align-items:center;gap:5px;padding:0;border:0;background:transparent;color:inherit;font:inherit;cursor:pointer}.tour-trigger span{font-size:14px;transition:transform .2s}.tour-dropdown{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);width:min(850px,calc(100vw - 40px));padding:20px 24px;background:#fff;border:1px solid var(--ln);border-radius:0 0 14px 14px;box-shadow:0 16px 32px rgba(20,35,29,.14);grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;z-index:40}.tour-menu.open .tour-dropdown,.tour-menu:hover .tour-dropdown,.tour-menu:focus-within .tour-dropdown{display:grid}.tour-menu.open .tour-trigger span,.tour-menu:hover .tour-trigger span,.tour-menu:focus-within .tour-trigger span{transform:rotate(180deg)}.tour-dropdown section{min-width:0}.tour-dropdown h3{font-size:14px;font-weight:800;color:var(--g);margin:0 0 9px}.tour-dropdown section a{display:block;padding:4px 0;font-size:12.5px;font-weight:400!important;color:var(--ink)!important;white-space:normal}.tour-dropdown section a:hover{color:var(--g)!important;text-decoration:underline}@media(max-width:900px){.tour-dropdown{display:none!important}}
 </style>
 <link rel="stylesheet" href="css/ecommerce-header.css">
+<link rel="stylesheet" href="css/home-commerce.css">
 </head>
 <body>
 <header class="site-header">
@@ -119,12 +121,35 @@ nav.m{align-items:center}.tour-menu{position:relative;height:56px;display:flex;a
  <div class="trust"><span><b>4.9</b> <span style="color:var(--o)">★★★★★</span> 128 đánh giá</span><span>1.420 khách đã đồng hành</span><span>Bảo hiểm 100 triệu/khách</span></div>
 </div></div>
 
-<section class="s"><div class="wrap">
- <div class="sh"><div><div class="eb">Tour nổi bật</div><h2>Cung đường được chọn nhiều nhất</h2></div><a href="tour.html">Xem tất cả tour →</a></div>
- <div class="grid">
-  <a class="tc big" href="tour.html"><span class="pill">3 ngày 2 đêm</span><h3>Fansipan 3 Ngày 2 Đêm</h3><span style="font-size:11px">Chinh phục nóc nhà Đông Dương qua cung Sín Chải hoang sơ</span><div class="mt"><span>Sa Pa, Lào Cai</span><span>38 km</span><span>3.143 m</span><span>4.290.000 đ</span></div></a>
-  <a class="tc a" href="cung-duong.html"><small>Cung Sín Chải</small><b>Rừng thông sương mù trên đường lên Fansipan</b></a>
-  <a class="tc b" href="cung-duong.html"><small>Cung Sín Chải</small><b>Lán nghỉ đêm trên độ cao 2.200m</b></a>
+<!-- Slider khuyến mãi: điều khiển bằng nút, chấm và thao tác vuốt trên điện thoại. -->
+<section class="promo-section" aria-label="Ưu đãi Trekaholic">
+ <div class="container">
+  <div class="promo-carousel" id="promo-carousel" aria-roledescription="carousel" aria-label="Khuyến mãi tour trekking">
+   <div class="promo-slide promo-fansipan is-active" aria-hidden="false">
+    <div class="promo-copy"><span class="promo-kicker">Flash Sale cuối tuần</span><h2>Chạm mây Fansipan<br><em>giảm đến 20%</em></h2><p>Ưu đãi có hạn cho những chuyến đi cuối tuần. Chọn ngày khởi hành và giữ chỗ sớm.</p><a class="promo-cta" href="tours.html">Khám phá ưu đãi <span aria-hidden="true">→</span></a></div><span class="promo-index">01 <i>/ 03</i></span>
+   </div>
+   <div class="promo-slide promo-group" aria-hidden="true">
+    <div class="promo-copy"><span class="promo-kicker">Đi cùng hội bạn</span><h2>Nhóm 4 người<br><em>tặng gói trekking</em></h2><p>Đặt tour cùng nhóm bốn người, nhận gói thuê lều và gậy trekking cho hành trình.</p><a class="promo-cta" href="tours.html">Xem tour cho nhóm <span aria-hidden="true">→</span></a></div><span class="promo-index">02 <i>/ 03</i></span>
+   </div>
+   <div class="promo-slide promo-season" aria-hidden="true">
+    <div class="promo-copy"><span class="promo-kicker">Mùa mới đã mở bán</span><h2>Săn mây Tà Xùa<br><em>– Lảo Thẩn</em></h2><p>Đón mùa mây mới trên những cung đường núi cao cùng hướng dẫn viên bản địa.</p><a class="promo-cta" href="tours.html">Chọn cung đường <span aria-hidden="true">→</span></a></div><span class="promo-index">03 <i>/ 03</i></span>
+   </div>
+   <button class="promo-arrow promo-prev" type="button" aria-label="Ưu đãi trước">‹</button><button class="promo-arrow promo-next" type="button" aria-label="Ưu đãi tiếp theo">›</button>
+   <div class="promo-dots" role="group" aria-label="Chọn chương trình khuyến mãi"><button class="is-active" type="button" aria-label="Slide 1" aria-current="true"></button><button type="button" aria-label="Slide 2" aria-current="false"></button><button type="button" aria-label="Slide 3" aria-current="false"></button></div>
+  </div>
+ </div>
+</section>
+
+<!-- Lưới tour nổi bật sử dụng hệ thống cột Bootstrap 5. -->
+<section class="s featured-tours" aria-labelledby="featured-title"><div class="container">
+ <div class="featured-heading"><div><div class="eb">Trekking được yêu thích</div><h2 id="featured-title">Cung đường được chọn nhiều nhất</h2><p>Chọn hành trình hợp với thời gian và thể lực của bạn.</p></div><a class="featured-all" href="tours.html">Xem tất cả tour <span aria-hidden="true">→</span></a></div>
+ <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+  <article class="col"><div class="tour-card"><a class="tour-photo" href="tour-detail.html?tour=fansipan-sinchai" aria-label="Xem tour Fansipan 3 ngày 2 đêm"><img src="images/fansipang-dinh.png" alt="Đỉnh Fansipan giữa mây núi" loading="lazy"><span class="tour-category">Trekking</span><span class="tour-discount">-15%</span></a><button class="tour-favorite" type="button" data-add-wishlist data-id="fansipan-sinchai" data-name="Fansipan 3 Ngày 2 Đêm" data-price="4290000" aria-label="Thêm Fansipan vào yêu thích">♡</button><div class="tour-card-body"><h3><a href="tour-detail.html?tour=fansipan-sinchai">Fansipan 3N2Đ · Cung Sín Chải</a></h3><p class="tour-location">Sa Pa, Lào Cai</p><div class="tour-facts"><span>38 km</span><span>3.143 m</span><span>3N2Đ</span></div><div class="tour-rating"><span>★★★★★</span> 4.9 <small>(128 đánh giá)</small></div><div class="tour-price"><del>5.190.000đ</del><strong>4.290.000đ</strong></div><a class="tour-detail-link" href="tour-detail.html?tour=fansipan-sinchai">Xem chi tiết</a></div></div></article>
+  <article class="col"><div class="tour-card"><a class="tour-photo" href="tour-detail.html?tour=ta-nang-phan-dung" aria-label="Xem tour Tà Năng Phan Dũng"><img src="images/ta-nang-phan-dung.png" alt="Cung đường trekking Tà Năng – Phan Dũng" loading="lazy"><span class="tour-category hiking">Hiking</span><span class="tour-discount">-20%</span></a><button class="tour-favorite" type="button" data-add-wishlist data-id="ta-nang-phan-dung" data-name="Tà Năng – Phan Dũng 2 Ngày 1 Đêm" data-price="1990000" aria-label="Thêm Tà Năng Phan Dũng vào yêu thích">♡</button><div class="tour-card-body"><h3><a href="tour-detail.html?tour=ta-nang-phan-dung">Tà Năng – Phan Dũng 2N1Đ</a></h3><p class="tour-location">Lâm Đồng – Bình Thuận</p><div class="tour-facts"><span>30 km</span><span>1.100 m</span><span>2N1Đ</span></div><div class="tour-rating"><span>★★★★★</span> 4.8 <small>(96 đánh giá)</small></div><div class="tour-price"><del>2.490.000đ</del><strong>1.990.000đ</strong></div><a class="tour-detail-link" href="tour-detail.html?tour=ta-nang-phan-dung">Xem chi tiết</a></div></div></article>
+  <article class="col"><div class="tour-card"><a class="tour-photo" href="tour-detail.html?tour=lao-than" aria-label="Xem tour Lảo Thẩn"><img src="images/lao-than.jpg.png" alt="Biển mây trên đỉnh Lảo Thẩn" loading="lazy"><span class="tour-category">Trekking</span><span class="tour-discount">-15%</span></a><button class="tour-favorite" type="button" data-add-wishlist data-id="lao-than" data-name="Lảo Thẩn 2 Ngày 1 Đêm" data-price="1590000" aria-label="Thêm Lảo Thẩn vào yêu thích">♡</button><div class="tour-card-body"><h3><a href="tour-detail.html?tour=lao-than">Lảo Thẩn 2N1Đ</a></h3><p class="tour-location">Y Tý, Lào Cai</p><div class="tour-facts"><span>16 km</span><span>2.860 m</span><span>2N1Đ</span></div><div class="tour-rating"><span>★★★★★</span> 4.9 <small>(74 đánh giá)</small></div><div class="tour-price"><del>1.890.000đ</del><strong>1.590.000đ</strong></div><a class="tour-detail-link" href="tour-detail.html?tour=lao-than">Xem chi tiết</a></div></div></article>
+  <article class="col"><div class="tour-card"><a class="tour-photo" href="tour-detail.html?tour=ky-quan-san" aria-label="Xem tour Ky Quan San"><img src="images/lung-cung.jpg" alt="Dãy núi cao phủ mây ở Tây Bắc" loading="lazy"><span class="tour-category">Trekking</span><span class="tour-discount">-10%</span></a><button class="tour-favorite" type="button" data-add-wishlist data-id="ky-quan-san" data-name="Ky Quan San 3 Ngày 2 Đêm" data-price="3790000" aria-label="Thêm Ky Quan San vào yêu thích">♡</button><div class="tour-card-body"><h3><a href="tour-detail.html?tour=ky-quan-san">Ky Quan San 3N2Đ</a></h3><p class="tour-location">Bát Xát, Lào Cai</p><div class="tour-facts"><span>28 km</span><span>3.046 m</span><span>3N2Đ</span></div><div class="tour-rating"><span>★★★★★</span> 4.9 <small>(62 đánh giá)</small></div><div class="tour-price"><del>4.190.000đ</del><strong>3.790.000đ</strong></div><a class="tour-detail-link" href="tour-detail.html?tour=ky-quan-san">Xem chi tiết</a></div></div></article>
+  <article class="col"><div class="tour-card"><a class="tour-photo" href="tour-detail.html?tour=bidoup-ta-giang" aria-label="Xem tour Bidoup Tà Giang"><img src="images/muong-hoa.jpg" alt="Rừng xanh và núi non trên cung trekking" loading="lazy"><span class="tour-category hiking">Hiking</span><span class="tour-discount">-12%</span></a><button class="tour-favorite" type="button" data-add-wishlist data-id="bidoup-ta-giang" data-name="Bidoup – Tà Giang 2 Ngày 1 Đêm" data-price="2190000" aria-label="Thêm Bidoup Tà Giang vào yêu thích">♡</button><div class="tour-card-body"><h3><a href="tour-detail.html?tour=bidoup-ta-giang">Bidoup – Tà Giang 2N1Đ</a></h3><p class="tour-location">Lâm Đồng – Khánh Hòa</p><div class="tour-facts"><span>22 km</span><span>2.287 m</span><span>2N1Đ</span></div><div class="tour-rating"><span>★★★★★</span> 4.8 <small>(51 đánh giá)</small></div><div class="tour-price"><del>2.490.000đ</del><strong>2.190.000đ</strong></div><a class="tour-detail-link" href="tour-detail.html?tour=bidoup-ta-giang">Xem chi tiết</a></div></div></article>
+  <article class="col"><div class="tour-card"><a class="tour-photo" href="tour-detail.html?tour=ta-xua" aria-label="Xem tour Tà Xùa"><img src="images/lung-cung.jpg" alt="Săn mây trên dãy núi Tà Xùa" loading="lazy"><span class="tour-category">Trekking</span><span class="tour-discount">-15%</span></a><button class="tour-favorite" type="button" data-add-wishlist data-id="ta-xua" data-name="Tà Xùa 2 Ngày 1 Đêm" data-price="1690000" aria-label="Thêm Tà Xùa vào yêu thích">♡</button><div class="tour-card-body"><h3><a href="tour-detail.html?tour=ta-xua">Tà Xùa 2N1Đ · Săn mây</a></h3><p class="tour-location">Bắc Yên, Sơn La</p><div class="tour-facts"><span>18 km</span><span>2.865 m</span><span>2N1Đ</span></div><div class="tour-rating"><span>★★★★★</span> 4.8 <small>(83 đánh giá)</small></div><div class="tour-price"><del>1.990.000đ</del><strong>1.690.000đ</strong></div><a class="tour-detail-link" href="tour-detail.html?tour=ta-xua">Xem chi tiết</a></div></div></article>
  </div>
 </div></section>
 
@@ -187,6 +212,8 @@ nav.m{align-items:center}.tour-menu{position:relative;height:56px;display:flex;a
  tick();
 })();
 </script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+<script src="js/home-commerce.js"></script>
 <script src="js/ecommerce-header.js"></script>
 </body>
 </html>
