@@ -21,3 +21,6 @@ footer{background:#345C32;color:#EAF8EF;padding:36px 0 20px;font-size:12px}foote
 /* Đồng bộ CTA nội dung theo mẫu thẻ vuông màu sage olive. */
 .promo-cta,.tour-detail-link,.detail-actions button,.detail-actions a,.btn:not(.line){border-radius:0;background:#DCCFA5;color:#123F33;font-weight:800;box-shadow:inset 0 -3px #9CAC54}.promo-cta:hover,.tour-detail-link:hover,.detail-actions button:hover,.detail-actions a:hover,.btn:not(.line):hover{background:#9CAC54;color:#123F33;box-shadow:inset 0 -3px #345C32}.tour-detail-link{border-color:#9CAC54}
 
+
+/* CTA kính mờ cho ảnh Hero, giữ chữ rõ và lấy sắc xanh trong bảng màu. */
+.hero .cta .btn{border:1px solid rgba(231,248,239,.72);border-radius:0;background:rgba(18,63,51,.38);color:#F1FAF3;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);box-shadow:0 6px 18px rgba(9,28,19,.18),inset 0 -2px rgba(167,240,221,.62);transition:background .22s,border-color .22s,transform .22s,box-shadow .22s}.hero .cta .btn:hover{transform:translateY(-2px);border-color:#A7F0DD;background:rgba(52,92,50,.58);color:#fff;box-shadow:0 9px 22px rgba(9,28,19,.24),inset 0 -2px #A7F0DD}
