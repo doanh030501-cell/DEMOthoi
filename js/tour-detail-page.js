@@ -1,4 +1,4 @@
-/* Hiển thị thông tin tour theo mã URL; tour nguồn được đối chiếu với To Ong Adventure. */
+/* Hiển thị thông tin tour theo mã URL để các thẻ dùng chung trang chi tiết. */
 (function(){
 const catalog={
  'fansipan-sinchai':{name:'Fansipan 3N2Đ · Cung Sín Chải',category:'Trekking',location:'Sa Pa, Lào Cai',image:'images/fansipang-dinh.png',km:'38 km',height:'3.143 m',duration:'3N2Đ',rating:'4.9',reviews:'(128 đánh giá)',old:5190000,price:4290000},
