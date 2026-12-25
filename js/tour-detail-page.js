@@ -1,17 +1,33 @@
-/* Hiển thị thông tin tour theo mã URL để các thẻ dùng chung trang chi tiết. */
+/* Hiển thị dữ liệu theo slug để mọi liên kết từ mega menu mở đúng tour. */
 (function(){
-const catalog={
- 'fansipan-sinchai':{name:'Fansipan 3N2Đ · Cung Sín Chải',category:'Trekking',location:'Sa Pa, Lào Cai',image:'images/fansipang-dinh.png',km:'38 km',height:'3.143 m',duration:'3N2Đ',rating:'4.9',reviews:'(128 đánh giá)',old:5190000,price:4290000},
- 'bu-gia-map':{name:'Bù Gia Mập 2N1Đ',category:'Nature Walking',location:'Bù Gia Mập, Bình Phước',image:'images/muong-hoa.jpg',km:'7 km',height:'540 m',duration:'2N1Đ',rating:'4.8',reviews:'(45 đánh giá)',old:2790000,price:2594700},
- 'ta-nang-phan-dung':{name:'Tà Năng – Phan Dũng 2N1Đ',category:'Mountain Hiking',location:'Tà Năng, Lâm Đồng',image:'images/ta-nang-phan-dung.png',km:'26 km',height:'1.160 m',duration:'2N1Đ',rating:'4.8',reviews:'(96 đánh giá)',old:3290000,price:3059700},
- 'lao-than':{name:'Lảo Thẩn 2N1Đ · Săn mây',category:'Trekking',location:'Y Tý, Lào Cai',image:'images/lao-than.jpg.png',km:'14 km',height:'2.860 m',duration:'2N1Đ',rating:'4.9',reviews:'(74 đánh giá)',old:3690000,price:3290000},
- 'ky-quan-san':{name:'Ky Quan San 3N2Đ',category:'Trekking',location:'Bát Xát, Lào Cai',image:'images/lung-cung.jpg',km:'27 km',height:'3.046 m',duration:'3N2Đ',rating:'4.9',reviews:'(62 đánh giá)',old:4490000,price:4175700},
- 'bidoup-ta-giang':{name:'Bidoup – Tà Giang 2N1Đ',category:'Mountain Hiking',location:'Lâm Đồng',image:'images/muong-hoa.jpg',km:'22 km',height:'1.793 m',duration:'2N1Đ',rating:'4.8',reviews:'(51 đánh giá)',old:4090000,price:3803700},
- 'ta-xua':{name:'Phu Sa Phìn (Tà Xùa) 2N1Đ · Săn mây',category:'Trekking',location:'Bắc Yên, Sơn La · Trạm Tấu, Yên Bái',image:'images/lung-cung.jpg',km:'13 km',height:'2.868 m',duration:'2N1Đ',rating:'4.8',reviews:'(83 đánh giá)',old:3790000,price:3524700},
- '8-nang-tien':{name:'8 Nàng Tiên 2N1Đ',category:'Nature Walking',location:'Ninh Thuận',image:'images/muong-hoa.jpg',km:'12 km',height:'260 m',duration:'2N1Đ',rating:'4.7',reviews:'(43 đánh giá)',old:3890000,price:3617700},
- 'ta-dung-chu-bluk':{name:'Tà Đùng – Chư Bluk 2N1Đ',category:'Nature Walking',location:'Đắk Nông',image:'images/ta-nang-phan-dung.png',km:'10 km',height:'850 m',duration:'2N1Đ',rating:'4.8',reviews:'(38 đánh giá)',old:4490000,price:4175700},
- 'walking-hon-ba':{name:'Walking Hòn Bà 2N1Đ',category:'Nature Walking',location:'Cam Lâm, Khánh Hòa',image:'images/lao-than.jpg.png',km:'4 km',height:'0 m',duration:'2N1Đ',rating:'4.7',reviews:'(34 đánh giá)',old:3790000,price:3524700}
-};
-const id=new URLSearchParams(location.search).get('tour')||'fansipan-sinchai';const tour=catalog[id]||catalog['fansipan-sinchai'];
-document.title=tour.name+' | Trekaholic';document.getElementById('detail-image').src=tour.image;document.getElementById('detail-image').alt=tour.name;document.getElementById('detail-category').textContent=tour.category;document.getElementById('detail-name').textContent=tour.name;document.getElementById('detail-location').textContent=tour.location;document.getElementById('detail-facts').innerHTML='<span>'+tour.km+'</span><span>'+tour.height+'</span><span>'+tour.duration+'</span>';document.getElementById('detail-rating').textContent=tour.rating;document.getElementById('detail-reviews').textContent=tour.reviews;document.getElementById('detail-original').textContent=tour.old.toLocaleString('vi-VN')+'đ';document.getElementById('detail-price').textContent=tour.price.toLocaleString('vi-VN')+'đ';document.querySelector('[data-add-cart]').dataset.id=id;document.querySelector('[data-add-cart]').dataset.name=tour.name;document.querySelector('[data-add-cart]').dataset.price=tour.price;document.querySelector('[data-add-wishlist]').dataset.id=id;document.querySelector('[data-add-wishlist]').dataset.name=tour.name;document.querySelector('[data-add-wishlist]').dataset.price=tour.price;
+ const tours=window.TREKAHOLIC_TOURS||[];
+ const params=new URLSearchParams(location.search);
+ const requested=params.get('tour')||'';
+ const slug=requested==='ta-xua'?'phu-sa-phin-ta-xua':requested;
+ const tour=tours.find(item=>item.slug===slug)||tours.find(item=>item.slug==='fansipan-sinchai')||tours[0];
+ if(!tour)return;
+ const money=value=>Number(value||0).toLocaleString('vi-VN')+'đ';
+ const image=document.getElementById('detail-image');
+ image.onerror=function(){this.onerror=null;this.src='images/lung-cung.jpg'};
+ image.src=tour.image||'images/lung-cung.jpg'; image.alt='Phong cảnh '+tour.name;
+ document.title=tour.name+' | Trekaholic';
+ document.getElementById('detail-category').textContent=tour.category;
+ document.getElementById('detail-name').textContent=tour.name;
+ document.getElementById('detail-location').textContent=tour.location;
+ document.getElementById('detail-facts').innerHTML='<span>'+tour.km+' km</span><span>'+Number(tour.elevation).toLocaleString('vi-VN')+' m</span><span>'+tour.duration+'</span><span>'+tour.difficulty+'</span>';
+ document.getElementById('detail-rating').textContent='4.8';
+ document.getElementById('detail-reviews').textContent='(đánh giá tham khảo)';
+ document.getElementById('detail-original').textContent=money(tour.originalPrice);
+ document.getElementById('detail-price').textContent=money(tour.price);
+ const cart=document.querySelector('[data-add-cart]');
+ const wishlist=document.querySelector('[data-add-wishlist]');
+ [cart,wishlist].forEach(button=>{button.dataset.id=tour.slug;button.dataset.name=tour.name;button.dataset.price=tour.price});
+ const schedule=document.getElementById('detail-itinerary');
+ if(schedule){schedule.replaceChildren(...tour.itinerary.map((day,index)=>{
+  const item=document.createElement('details'); if(index===0)item.open=true;
+  const summary=document.createElement('summary'); summary.textContent='Ngày '+day.day+' · '+day.title;
+  const route=document.createElement('p'); route.className='itinerary-route'; route.textContent=day.route+' · '+day.km+' km · cao độ '+Number(day.elevation).toLocaleString('vi-VN')+' m';
+  const description=document.createElement('p'); description.textContent=day.description;
+  item.append(summary,route,description); return item;
+ }));}
 })();
