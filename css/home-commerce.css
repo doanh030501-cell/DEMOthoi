@@ -16,7 +16,7 @@
 @media(prefers-reduced-motion:reduce){.promo-slide,.promo-cta,.promo-arrow,.promo-dots button,.tour-card,.tour-photo img,.tour-favorite,.tour-detail-link{transition:none}}
 
 /* Footer dùng bảng màu Sage Peridot Morning của Trekaholic. */
-footer{background:#165B33;color:#EAF8EF;padding:36px 0 20px;font-size:12px}footer h4{color:#A7F0DD}footer a{color:#F1FAF3}footer a:hover{color:#A7F0DD}.bot{border-top:1px solid #9CAC54;color:#D4E7D3}
+
 
 /* Đồng bộ CTA nội dung theo mẫu thẻ vuông màu sage olive. */
 .promo-cta,.tour-detail-link,.detail-actions button,.detail-actions a,.btn:not(.line){border-radius:0;background:#DCCFA5;color:#123F33;font-weight:800;box-shadow:inset 0 -3px #9CAC54}.promo-cta:hover,.tour-detail-link:hover,.detail-actions button:hover,.detail-actions a:hover,.btn:not(.line):hover{background:#9CAC54;color:#123F33;box-shadow:inset 0 -3px #345C32}.tour-detail-link{border-color:#9CAC54}
