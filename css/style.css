@@ -2,9 +2,15 @@
 :root{--ink:#202923;--muted:#707971;--paper:#f6f5f0;--green:#45644b;--lime:#d7e0b2;--line:#d9dcd4;--serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',Arial,sans-serif}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}.site-header{height:82px;padding:0 6.5%;display:flex;align-items:center;justify-content:space-between;background:var(--paper);position:relative;z-index:5}.brand{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:700;letter-spacing:.13em}.brand-mark{height:27px;width:27px;border:1px solid var(--green);border-radius:50%;display:grid;place-items:center;color:var(--green);font-family:var(--serif);font-size:17px;letter-spacing:0}.brand-dot{margin-left:-8px;color:#c57a54}.nav{display:flex;align-items:center;gap:35px;font-size:12px;color:#626c64}.nav a{transition:color .2s}.nav a:hover,.nav .active{color:var(--ink)}.nav-cta{border:1px solid #abb3a7;padding:12px 17px;color:var(--ink)!important}.nav-cta span{margin-left:13px;color:var(--green)}.menu-toggle{display:none;background:none;border:0;font-size:22px;color:var(--ink)}.eyebrow{font-size:10px;font-weight:700;letter-spacing:.18em;color:var(--green);margin:0 0 18px}.section-wrap{width:min(1120px,87%);margin:0 auto}.text-link{display:inline-flex;gap:14px;align-items:center;border-bottom:1px solid #aab2a6;padding-bottom:7px;font-size:12px;font-weight:600}.text-link span{color:var(--green)}.button{display:inline-flex;align-items:center;gap:30px;padding:16px 20px;font-size:12px;font-weight:600}.button span{font-size:16px}.button-light{background:#f7f6f0;color:var(--ink)}.button-dark{background:var(--ink);color:#fff}.site-footer{padding:45px 6.5% 25px;background:#202923;color:#e9eee6;display:grid;grid-template-columns:1fr 1fr;gap:18px 30px;align-items:center}.site-footer .brand-mark{border-color:#b7c8a4;color:#b7c8a4}.site-footer p{margin:0;color:#b7c0b5;font-size:12px}.footer-links{display:flex;gap:25px;font-size:11px;color:#c4ccc2}.site-footer small{text-align:right;color:#9ba69a;font-size:10px}.footer-links a:hover{color:#fff}
 
 /* Footer và dải đường mòn dùng chung */
-.trail-wave-divider{display:block;width:100%;height:clamp(88px,12.5vw,180px);margin-bottom:-1px;overflow:visible}
-@keyframes hiker-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-.hiker-bob{transform-box:fill-box;transform-origin:center;animation:hiker-bob .55s ease-in-out infinite}
+.trail-wave-divider{display:block;width:100%;height:clamp(112px,14vw,196px);margin-bottom:-1px;overflow:hidden}
+@keyframes hiker-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.4px)}}
+@keyframes trail-flag{0%,100%{transform:skewY(0deg) scaleX(1)}50%{transform:skewY(-6deg) scaleX(.9)}}
+@keyframes stream-flow{from{stroke-dashoffset:0}to{stroke-dashoffset:-28}}
+@keyframes tent-glow{0%,100%{opacity:.78}50%{opacity:1}}
+.hiker-bob{transform-box:fill-box;transform-origin:center bottom;animation:hiker-bob .48s ease-in-out infinite}
+.trail-flag-wave{transform-box:fill-box;transform-origin:left center;animation:trail-flag 1.6s ease-in-out infinite}
+.trail-stream-ripple{animation:stream-flow 2.4s linear infinite}
+.trail-tent-glow{animation:tent-glow 3s ease-in-out infinite}
 .hiker-static{display:none}
 footer{display:block;margin:0;background:#165B33;color:#EAF8EF;padding:36px 0 20px;font-size:12px;line-height:1.6}
 footer>.wrap{width:100%;max-width:1140px;margin:0 auto;padding:0 20px;box-sizing:border-box}
@@ -18,7 +24,7 @@ footer .fc p{margin:0;color:#A7F0DD;line-height:1.6}
 footer .bot{display:flex;justify-content:space-between;gap:12px;margin-top:26px;padding-top:12px;border-top:1px solid #9CAC54;color:#D4E7D3;font-size:10.5px}
 @media(max-width:860px){footer .fc{grid-template-columns:1fr 1fr}footer .bot{flex-direction:column}}
 @media(max-width:520px){footer .fc{grid-template-columns:1fr;gap:18px}}
-@media(prefers-reduced-motion:reduce){.hiker-motion{display:none}.hiker-static{display:inline}.hiker-bob{animation:none}}
+@media(prefers-reduced-motion:reduce){.hiker-motion{display:none}.hiker-static{display:inline}.hiker-bob,.trail-flag-wave,.trail-stream-ripple,.trail-tent-glow{animation:none}}
 
 /* Khu vực cam kết trekking */
 .feat.trek-trust{
@@ -171,7 +177,7 @@ footer .bot{display:flex;justify-content:space-between;gap:12px;margin-top:26px;
 .fg.trust-grid:before{
   content:'';
   position:absolute;
-  top:47px;
+  top:56px;
   left:48px;
   right:48px;
   height:0;
@@ -233,26 +239,26 @@ footer .bot{display:flex;justify-content:space-between;gap:12px;margin-top:26px;
   justify-content:space-between;
   margin-bottom:18px;
 }
-.trust-card .fi{
-  display:grid;
-  width:48px;
-  height:48px;
+.trust-card .fi.fi-scene{
+  display:block;
+  width:64px;
+  height:64px;
+  padding:0;
   margin:0;
-  place-items:center;
-  border-radius:14px;
-  background:linear-gradient(145deg,#165B33 0%,#2E5A27 100%);
-  color:#EAF8EF;
-  box-shadow:0 10px 20px rgba(22,91,51,.22),0 0 0 5px #e6f2e4;
-  transition:transform .3s cubic-bezier(.22,1,.36,1),background .3s ease,box-shadow .3s ease;
+  overflow:hidden;
+  border-radius:16px;
+  background:#123F33;
+  box-shadow:0 10px 22px rgba(18,63,51,.22),0 0 0 5px #e6f2e4;
+  transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s ease;
 }
-.trust-card .fi svg{
-  width:23px;
-  height:23px;
+.trust-card .fi.fi-scene svg{
+  width:64px;
+  height:64px;
   display:block;
 }
-.trust-card:hover .fi{
-  transform:scale(1.08) rotate(-4deg);
-  box-shadow:0 12px 22px rgba(22,91,51,.28),0 0 0 6px #d6ebc9;
+.trust-card:hover .fi.fi-scene{
+  transform:scale(1.07) translateY(-2px);
+  box-shadow:0 14px 26px rgba(18,63,51,.28),0 0 0 6px #d6ebc9;
 }
 .trust-step{
   font-size:28px;

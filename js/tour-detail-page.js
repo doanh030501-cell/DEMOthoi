@@ -12,8 +12,14 @@
  image.src=tour.image||'images/lung-cung.jpg'; image.alt='Phong cảnh '+tour.name;
  document.title=tour.name+' | Trekaholic';
  document.getElementById('detail-category').textContent=tour.category;
+ const catBadge=document.getElementById('detail-category');
+ catBadge.classList.remove('hiking','walking');
+ if(tour.category==='Mountain Hiking')catBadge.classList.add('hiking');
+ else if(tour.category==='Nature Walking')catBadge.classList.add('walking');
  document.getElementById('detail-name').textContent=tour.name;
  document.getElementById('detail-location').textContent=tour.location;
+ const overview=document.getElementById('detail-overview');
+ if(overview&&tour.overview)overview.textContent=tour.overview;
  document.getElementById('detail-facts').innerHTML='<span>'+tour.km+' km</span><span>'+Number(tour.elevation).toLocaleString('vi-VN')+' m</span><span>'+tour.duration+'</span><span>'+tour.difficulty+'</span>';
  document.getElementById('detail-rating').textContent='4.8';
  document.getElementById('detail-reviews').textContent='(đánh giá tham khảo)';
