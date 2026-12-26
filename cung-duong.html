@@ -20,9 +20,39 @@ nav.m{display:flex;gap:26px;font-size:12.5px}nav.m a:hover,nav.m a.on{color:var(
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:99px;background:var(--g);color:#fff;font-weight:700;padding:9px 18px;font-size:13px}
 .btn.line{background:#fff;color:var(--ink);border:1px solid var(--ln)}.btn:hover{filter:brightness(1.1)}
 .tel{font-size:12.5px;margin-right:12px}
-.hero{color:#fff;padding:64px 0 54px;background:linear-gradient(90deg,rgba(0,0,0,.6),rgba(0,0,0,.1)),url('images/sinchai.png') center/cover,linear-gradient(160deg,#3d5a2c,#16241b)}
-.hero h1{font-size:38px;font-weight:800;line-height:1.15}.hero p{max-width:480px;margin-top:8px;opacity:.92}
-.bc{font-size:12px;opacity:.85;margin-bottom:8px}
+.hero{position:relative;overflow:hidden;color:#fff;padding:74px 0 64px;min-height:290px;display:flex;align-items:center;background:#16241b}
+.hero-slides{position:absolute;inset:0;z-index:0}
+.hero-slide{position:absolute;inset:-4%;background-position:center;background-size:cover;opacity:0;transform:scale(1.03);transition:opacity 1.4s ease;will-change:transform,opacity}
+.hero-slide.is-active{opacity:1;animation:heroKenBurns 7.2s ease-in-out forwards}
+@keyframes heroKenBurns{
+  0%{transform:scale(1.02) translate3d(0,0,0)}
+  50%{transform:scale(1.09) translate3d(-1.4%,-0.8%,0)}
+  100%{transform:scale(1.13) translate3d(1.2%,-1.2%,0)}
+}
+.hero-fog{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.hero-fog span{position:absolute;bottom:-18%;width:58%;height:68%;border-radius:50%;filter:blur(36px);background:radial-gradient(closest-side,rgba(232,248,238,.36),rgba(232,248,238,0));opacity:.55;will-change:transform}
+.hero-fog .fog-a{left:-12%;animation:fogDriftA 18s ease-in-out infinite alternate}
+.hero-fog .fog-b{right:-10%;bottom:-24%;width:66%;height:74%;background:radial-gradient(closest-side,rgba(255,255,255,.32),rgba(255,255,255,0));animation:fogDriftB 24s ease-in-out infinite alternate}
+@keyframes fogDriftA{from{transform:translate3d(-6%,0,0) scale(1)}to{transform:translate3d(24%,-8%,0) scale(1.12)}}
+@keyframes fogDriftB{from{transform:translate3d(6%,-4%,0) scale(1.04)}to{transform:translate3d(-22%,4%,0) scale(1.16)}}
+.hero-overlay{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(96deg,rgba(11,36,24,.78) 0%,rgba(11,36,24,.46) 46%,rgba(11,36,24,.14) 100%),linear-gradient(180deg,rgba(0,0,0,.18) 0%,rgba(0,0,0,0) 45%,rgba(11,36,24,.36) 100%)}
+.hero>.wrap{position:relative;z-index:3;width:100%;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.hero-copy{max-width:560px;animation:heroFadeUp .85s cubic-bezier(.22,1,.36,1) both}
+@keyframes heroFadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.hero h1{font-size:clamp(30px,4.2vw,42px);font-weight:800;line-height:1.14;text-shadow:0 4px 18px rgba(0,0,0,.35)}
+.hero p{max-width:500px;margin-top:10px;opacity:.94;font-size:14.5px;line-height:1.65;text-shadow:0 2px 10px rgba(0,0,0,.38)}
+.bc{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:99px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-size:11.5px;font-weight:600;opacity:1;margin-bottom:12px}
+.hero-switcher{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hero-pill{position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.32);background:rgba(12,38,26,.46);color:#eaf8ef;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:99px;padding:7px 13px;font-size:11.5px;font-weight:600;display:inline-flex;align-items:center;gap:7px;transition:background .25s,border-color .25s,transform .25s}
+.hero-pill b{color:#B8D88A;font-size:10.5px;letter-spacing:.04em}
+.hero-pill:hover{background:rgba(22,91,51,.72);border-color:rgba(184,216,138,.75);transform:translateY(-2px)}
+.hero-pill.is-active{background:rgba(22,91,51,.85);border-color:#B8D88A;color:#fff}
+.hero-pill:after{content:'';position:absolute;left:0;bottom:0;height:2px;width:100%;background:#B8D88A;transform:scaleX(0);transform-origin:left}
+.hero-pill.is-active:after{animation:heroProgress 6s linear forwards}
+.hero.is-paused .hero-slide.is-active,.hero.is-paused .hero-pill.is-active:after{animation-play-state:paused}
+@keyframes heroProgress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(max-width:760px){.hero{padding:52px 0 42px;min-height:260px}.hero-switcher{width:100%}.hero-pill{padding:6px 11px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){.hero-slide.is-active,.hero-fog span,.hero-copy,.hero-pill.is-active:after{animation:none}.hero-slide{transition:none}.hero-pill.is-active:after{transform:scaleX(1)}}
 section.s{padding:42px 0 6px}
 .eb{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--g)}
 h2{font-size:24px;font-weight:800;margin:2px 0 6px}.sub{color:var(--mu);font-size:13px;margin-bottom:18px;max-width:560px}
@@ -65,16 +95,26 @@ h2{font-size:24px;font-weight:800;margin:2px 0 6px}.sub{color:var(--mu);font-siz
 .low{color:#a43d08;font-weight:700}
 .note{font-size:11px;color:var(--mu);margin-top:10px}
 
+/* ===== FOOTER ĐỒNG BỘ TRANG CHỦ ===== */
+.trail-wave-divider{display:block;width:100%;height:150px;margin-top:48px;margin-bottom:-1px}
+.hiker-bob{animation:hikerBob .9s ease-in-out infinite alternate}
+.hiker-static{display:none}
+@keyframes hikerBob{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.hiker-motion{display:none}.hiker-static{display:inline}}
+footer{background:#165B33;color:#E2F8F3;padding:24px 0 32px;font-size:14px;line-height:1.7}
+footer .fc{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.15)}
+footer h4{color:#fff;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:12px}
+footer .fc a{display:block;color:#D2F4EC;margin-bottom:8px;transition:color .2s}
+footer .fc a:hover{color:#fff}
+footer .bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:20px;font-size:13px;color:#A7F0DD}
 
-
-
-@media(max-width:900px){nav.m,.tel{display:none}.rg,.mapbox,.cl{grid-template-columns:1fr}.yr{grid-template-columns:1fr 1fr}.side{position:static}.hero h1{font-size:30px}}
+@media(max-width:900px){nav.m,.tel{display:none}.rg,.mapbox,.cl,footer .fc{grid-template-columns:1fr}.yr{grid-template-columns:1fr 1fr}.side{position:static}.hero h1{font-size:30px}}
 @media(max-width:560px){.yr{grid-template-columns:1fr}}
 /* Tour dropdown */
 nav.m{align-items:center}.tour-menu{position:relative;height:56px;display:flex;align-items:center}.tour-trigger{display:flex;align-items:center;gap:5px;padding:0;border:0;background:transparent;color:inherit;font:inherit;cursor:pointer}.tour-trigger span{font-size:14px;transition:transform .2s}.tour-dropdown{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);width:min(850px,calc(100vw - 40px));padding:20px 24px;background:#fff;border:1px solid var(--ln);border-radius:0 0 14px 14px;box-shadow:0 16px 32px rgba(20,35,29,.14);grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;z-index:40}.tour-menu.open .tour-dropdown,.tour-menu:hover .tour-dropdown,.tour-menu:focus-within .tour-dropdown{display:grid}.tour-menu.open .tour-trigger span,.tour-menu:hover .tour-trigger span,.tour-menu:focus-within .tour-trigger span{transform:rotate(180deg)}.tour-dropdown section{min-width:0}.tour-dropdown h3{display:inline-block;min-width:150px;padding:8px 10px;border-left:4px solid var(--g);border-radius:6px;background:#edf4ef;font-size:15px!important;font-weight:900!important;letter-spacing:.01em;color:var(--g);margin:0 0 9px}.tour-dropdown section a{display:block;padding:4px 0;font-size:12.5px;font-weight:400!important;color:var(--ink)!important;white-space:normal}.tour-dropdown section a:hover{color:var(--g)!important;text-decoration:underline}@media(max-width:900px){.tour-dropdown{display:none!important}}
 </style>
 <link rel="stylesheet" href="css/ecommerce-header.css?v=layout-3">
-<link rel="stylesheet" href="css/footer-trail.css?v=2026-12-25">
+<link rel="stylesheet" href="css/style.css?v=2026-12-26-4">
 </head>
 <body>
 <header class="site-header">
@@ -99,11 +139,27 @@ nav.m{align-items:center}.tour-menu{position:relative;height:56px;display:flex;a
  <div class="site-search-panel"><form class="site-search-form"><input type="search" aria-label="Tìm tour" placeholder="Tìm tên tour hoặc cung đường…"><button class="site-cta" type="submit">Tìm</button></form><div class="site-search-results"></div></div>
 </header>
 
-<div class="hero"><div class="wrap">
- <div class="bc">Trang chủ › Cung đường</div>
- <h1>Mỗi cung đường một tính cách</h1>
- <p>Trekaholic khảo sát thực địa từng tháng để chọn những đường mòn đẹp, vừa sức và ít người qua lại.</p>
-</div></div>
+<div class="hero" aria-label="Cung đường nổi bật">
+ <div class="hero-slides" id="hero-slides" aria-hidden="true">
+  <div class="hero-slide is-active" style="background-image:url('images/sinchai.png')"></div>
+  <div class="hero-slide" style="background-image:url('images/ta-nang-phan-dung.png')"></div>
+  <div class="hero-slide" style="background-image:url('images/lao-than.jpg.png')"></div>
+ </div>
+ <div class="hero-fog" aria-hidden="true"><span class="fog-a"></span><span class="fog-b"></span></div>
+ <div class="hero-overlay" aria-hidden="true"></div>
+ <div class="wrap">
+  <div class="hero-copy">
+   <div class="bc">Trang chủ › Cung đường</div>
+   <h1>Mỗi cung đường một tính cách</h1>
+   <p>Trekaholic khảo sát thực địa từng tháng để chọn những đường mòn đẹp, vừa sức và ít người qua lại.</p>
+  </div>
+  <div class="hero-switcher" id="hero-switcher" role="group" aria-label="Chọn cảnh cung đường">
+   <button type="button" class="hero-pill is-active" data-hero-idx="0" aria-pressed="true"><b>01</b> Sín Chải</button>
+   <button type="button" class="hero-pill" data-hero-idx="1" aria-pressed="false"><b>02</b> Tà Năng</button>
+   <button type="button" class="hero-pill" data-hero-idx="2" aria-pressed="false"><b>03</b> Lảo Thẩn</button>
+  </div>
+ </div>
+</div>
 
 <section class="s"><div class="wrap">
  <div class="eb">Cung đường</div><h2>Ba cung đường đang mở</h2>
@@ -189,6 +245,37 @@ function drawSide(){const s=document.getElementById('side');
  const now=iso(new Date()),up=Object.keys(DEP).sort().filter(k=>k>=now&&visible(k).length).slice(0,4),list=up.length?up:Object.keys(DEP).sort().filter(k=>visible(k).length).slice(0,4);
  s.innerHTML=`<h3>Khởi hành sắp tới</h3>${list.map(k=>visible(k).map(x=>depCard(k,x)).join('')).join('')}<p class="note">Mỗi đoàn tối đa 12 khách. Huỷ miễn phí trước 48 giờ.</p>`}
 drawChips();drawYear();drawSide();goMap('fs');
+/* ===== SLIDESHOW ĐỘNG CHO BANNER CUNG ĐƯỜNG ===== */
+(function(){
+ const slides=[...document.querySelectorAll('#hero-slides .hero-slide')];
+ const pills=[...document.querySelectorAll('#hero-switcher .hero-pill')];
+ if(slides.length<2)return;
+ let idx=0,timer=null;
+ const DELAY=6000;
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function show(next){
+  idx=(next+slides.length)%slides.length;
+  slides.forEach((s,i)=>{
+   if(i===idx){s.classList.remove('is-active');void s.offsetWidth;s.classList.add('is-active')}
+   else s.classList.remove('is-active');
+  });
+  pills.forEach((p,i)=>{
+   if(i===idx){p.classList.remove('is-active');void p.offsetWidth;p.classList.add('is-active');p.setAttribute('aria-pressed','true')}
+   else{p.classList.remove('is-active');p.setAttribute('aria-pressed','false')}
+  });
+ }
+ function restart(){
+  clearInterval(timer);
+  if(!reduce)timer=setInterval(()=>show(idx+1),DELAY);
+ }
+ pills.forEach(p=>p.addEventListener('click',()=>{show(Number(p.dataset.heroIdx));restart()}));
+ const hero=document.querySelector('.hero');
+ if(hero&&!reduce){
+  hero.addEventListener('mouseenter',()=>{hero.classList.add('is-paused');clearInterval(timer)});
+  hero.addEventListener('mouseleave',()=>{hero.classList.remove('is-paused');restart()});
+ }
+ restart();
+})();
 </script>
 <script src="js/ecommerce-header.js"></script>
 </body>
